@@ -22,14 +22,14 @@ const P = {
   plus:     '<path d="M12 5v14M5 12h14"/>',
   minus:    '<path d="M5 12h14"/>',
   x:        '<path d="M6 6l12 12M18 6 6 18"/>',
-  truck:    '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>',
+  truck:    '<path d="M2.5 5h11v10h-11z"/><path d="M13.5 8.5h4l3 3V15h-7"/><circle cx="7" cy="17.2" r="1.8"/><circle cx="17" cy="17.2" r="1.8"/>',
   leaf:     '<path d="M4 20c0-9 6-15 16-15 0 10-6 15-16 15Z"/><path d="M4 20c3-5 7-8 12-10"/>',
   anchor:   '<circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M5 13a7 7 0 0 0 14 0M8.5 10h7"/>',
-  gear:     '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3"/>',
-  spray:    '<path d="M9 8h6v13H9zM10.5 8V4h4"/><path d="M17 4h1M17 6.5h1M19 5.2h1"/><path d="M9 12h6"/>',
-  helmet:   '<path d="M3.5 16a8.5 8.5 0 0 1 17 0Z"/><path d="M8.5 16V8a3.5 3.5 0 0 1 7 0v8"/><path d="M2.5 16h19"/>',
-  pot:      '<path d="M4 9h16v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M4 11.5H2M20 11.5h2M9 5.5V3M12 5.5V3M15 5.5V3"/>',
-  factory:  '<path d="M3 21V10l6 4V10l6 4V6h6v15Z"/><path d="M7 21v-3.5M12 21v-3.5M17 21v-3.5"/>',
+  gear:     '<path d="M19.3 13.6a7.6 7.6 0 0 0 0-3.2l2-1.5-1.9-3.3-2.4 1a7.6 7.6 0 0 0-2.7-1.6l-.3-2.5h-3.8l-.3 2.5a7.6 7.6 0 0 0-2.7 1.6l-2.4-1L2.9 8.9l2 1.5a7.6 7.6 0 0 0 0 3.2l-2 1.5 1.9 3.3 2.4-1a7.6 7.6 0 0 0 2.7 1.6l.3 2.5h3.8l.3-2.5a7.6 7.6 0 0 0 2.7-1.6l2.4 1 1.9-3.3Z"/><circle cx="12" cy="12" r="3"/>',
+  spray:    '<path d="M7 9h6v10a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 7 19Z"/><path d="M8.5 9V5h3v4"/><path d="M11.5 5H14"/><path d="M7 13h6"/><path d="M16.2 3.8h.01M17.8 5.6h.01M16.2 7.4h.01"/>',
+  helmet:   '<path d="M4 15.5a8 8 0 0 1 16 0Z"/><path d="M9 15.5V8a3 3 0 0 1 6 0v7.5"/><path d="M2.5 15.5h19v3h-19z"/>',
+  pot:      '<path d="M4 9h16v6.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M4 11.5H2M20 11.5h2"/><path d="M9 6.5V4M12 6.5V4M15 6.5V4"/>',
+  factory:  '<path d="M3 20V9l6 4V9l6 4V4h6v16Z"/><path d="M7 20v-3M12 20v-3M17 20v-3"/>',
   cross:    '<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7Z"/>',
   file:     '<path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/>',
   dl:       '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/>',
@@ -42,9 +42,61 @@ const P = {
   star:     '<path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.5l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>',
   flask:    '<path d="M10 3v6.5L4.6 18A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M8.6 3h6.8M7.4 15h9.2"/>',
   burger:   '<path d="M4 7h16M4 12h16M4 17h16"/>',
-  tag:      '<path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="7.5" r="1.4"/>'
+  tag:      '<path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+  dish:     '<circle cx="10" cy="12" r="7.5"/><circle cx="10" cy="12" r="3.4"/><path d="M19.5 4.5v15M17.5 4.5v4a2 2 0 0 0 4 0v-4"/>',
+  flame:    '<path d="M13.4 2.5c.9 3.4.6 6.3-.9 8.7 1-.1 1.9-.7 2.6-1.8 1.5 1.9 2.4 4 1.9 6.4a6 6 0 0 1-11.8-1.3c0-2.6 1.4-4.4 3.1-6 1.8-1.7 3.6-3 5.1-6Z"/><path d="M12 20.5a3 3 0 0 0 2.6-3.1c0-1.4-1-2.3-1.9-3.4-1.1 1.4-2.6 2-2.6 3.6a2.9 2.9 0 0 0 1.9 2.9Z"/>',
+  drop:     '<path d="M12 3.2c3.6 4.6 5.6 7.4 5.6 10.1a5.6 5.6 0 0 1-11.2 0C6.4 10.6 8.4 7.8 12 3.2Z"/><path d="M9.2 13.9a2.9 2.9 0 0 0 2.8 3"/>',
+  foam:     '<circle cx="8" cy="9.2" r="3.3"/><circle cx="15.2" cy="7.6" r="2.5"/><circle cx="16.4" cy="13.2" r="3.5"/><path d="M4 19.5h16"/><path d="M6.6 15.6h.01M11.6 12.6h.01"/>',
+  tank:     '<path d="M5.5 6c0-1.4 2.9-2.5 6.5-2.5S18.5 4.6 18.5 6s-2.9 2.5-6.5 2.5S5.5 7.4 5.5 6Z"/><path d="M5.5 6v12c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V6"/><path d="M5.5 12c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5"/>',
+  wrench:   '<path d="M15.2 3.5a5.6 5.6 0 0 0-4.9 8L3.7 18a2.1 2.1 0 0 0 3 3l6.4-6.6a5.6 5.6 0 0 0 7.2-7.3L16.8 11l-3.1-3.1Z"/>',
+  mop:      '<path d="M12 3v7"/><path d="M7.4 10h9.2l-1.2 4.2H8.6Z"/><path d="M8.8 14.2V21M12 14.2v7M15.2 14.2V21"/>',
+  spark:    '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.6M12 17.9v3.6M2.5 12h3.6M17.9 12h3.6"/><path d="m5.8 5.8 2.5 2.5M15.7 15.7l2.5 2.5M18.2 5.8l-2.5 2.5M8.3 15.7l-2.5 2.5"/>',
+  oilcan:   '<path d="M3.5 9.5h9V16a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 16Z"/><path d="M12.5 11H15l5.5-4.5"/><path d="M6 9.5v-3h4v3"/><path d="M15 18H2"/>',
+  brush:    '<path d="M5 13.8h14V17a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"/><path d="M7 13.8V5.6A1.6 1.6 0 0 1 8.6 4h6.8A1.6 1.6 0 0 1 17 5.6v8.2"/><path d="M9.6 17v3.5M12 17v3.5M14.4 17v3.5"/>',
+  jug:      '<path d="M6 8.5h9.5a1.2 1.2 0 0 1 1.2 1.2v9.1a1.2 1.2 0 0 1-1.2 1.2H6a1.2 1.2 0 0 1-1.2-1.2V9.7A1.2 1.2 0 0 1 6 8.5Z"/><path d="M8.8 8.5V5h4v3.5"/><path d="M12.8 5.6h3.4a2 2 0 0 1 2 2V9.6"/><path d="M8 12.6h5.5"/>',
+  barn:     '<path d="M3.5 20V9l8.5-5 8.5 5v11Z"/><path d="M9 20v-6.2h6V20"/><path d="M3.5 11.6h17"/>'
 };
-function ic(n, cls) { return '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (P[n] || '') + '</svg>'; }
+/* Optical normalisation. Each icon was measured with getBBox() and is
+   recentred on 12,12; pictograms are scaled to a common 18-unit size so
+   they carry equal visual weight inside a chip. Generated, not hand-tuned. */
+const ICF = {
+  user: 'translate(-1.85 -2.08) scale(1.1538)',
+  list: 'translate(0.31 -0.41) scale(1.0345)',
+  pin: 'translate(1.20 1.20) scale(0.9000)',
+  check: 'translate(0.00 0.25)',
+  truck: 'translate(0.50 0.00)',
+  leaf: 'translate(-1.50 -2.06) scale(1.1250)',
+  anchor: 'translate(0.13 0.23) scale(0.9890)',
+  gear: 'translate(0.54 0.63) scale(0.9474)',
+  spray: 'translate(-1.37 -1.10) scale(1.0778)',
+  helmet: 'translate(0.63 0.87) scale(0.9474)',
+  pot: 'translate(1.20 1.42) scale(0.9000)',
+  file: 'translate(0.63 0.16) scale(0.9474)',
+  dl: 'translate(0.00 0.50)',
+  alert: 'translate(1.20 1.42) scale(0.9000)',
+  refresh: 'translate(-1.52 -1.31) scale(1.1250)',
+  star: 'translate(-0.27 -0.22) scale(1.0227)',
+  tag: 'translate(0.00 -1.00)',
+  dish: 'translate(0.63 0.63) scale(0.9474)',
+  flame: 'translate(0.83 0.50)',
+  drop: 'translate(-1.76 -0.67) scale(1.1465)',
+  foam: 'translate(-1.50 -1.84) scale(1.1250)',
+  tank: 'translate(-0.71 -0.71) scale(1.0588)',
+  wrench: 'translate(0.19 -0.48) scale(0.9933)',
+  mop: 'translate(0.13 0.03) scale(0.9890)',
+  spark: 'translate(0.63 0.63) scale(0.9474)',
+  oilcan: 'translate(1.05 0.08) scale(0.9730)',
+  brush: 'translate(-1.09 -1.36) scale(1.0909)',
+  jug: 'translate(-1.57 -2.75) scale(1.1800)',
+  barn: 'translate(-0.71 -0.71) scale(1.0588)'
+};
+
+
+function ic(n, cls) {
+  const d = P[n] || '', t = ICF[n];
+  return '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' +
+    (t ? '<g transform="' + t + '">' + d + '</g>' : d) + '</svg>';
+}
 window.ic = ic;
 
 /* GHS pictogram glyphs */
@@ -89,6 +141,7 @@ const STR = {
     demoSdsP:'I den ferdige løsningen lastes sikkerhetsdatabladet ned som PDF her, alltid i gjeldende versjon. Dette er en prototype, så dokumentet er ikke lagt inn.',
     docVersion:'Versjon', docDate:'Revidert', docLang:'Språk', docFormat:'Format', docFmt:'PDF, 6 sider',
     demoBar:'Prototype for Temana Industri. Produktnavn og bilder er hentet fra temana.no. Priser, artikkelnumre, pH-verdier, faremerking og datablad er illustrasjonsdata.',
+    collapse:'Skjul',
     heroEyebrow:'Din kjemikalieleverandør siden 2008',
     bandEyebrow:'Næringsmiddel og industri',
     bandTitle:'Produkter som tåler et tilsyn',
@@ -143,6 +196,7 @@ const STR = {
     demoSdsP:'In the finished build the safety data sheet downloads as a PDF here, always in its current version. This is a prototype, so the document is not included.',
     docVersion:'Version', docDate:'Revised', docLang:'Language', docFormat:'Format', docFmt:'PDF, 6 pages',
     demoBar:'Prototype for Temana Industri. Product names and images are taken from temana.no. Prices, article numbers, pH values, hazard data and data sheets are illustrative.',
+    collapse:'Collapse',
     heroEyebrow:'Your chemical supplier since 2008',
     bandEyebrow:'Food production and industry',
     bandTitle:'Products that hold up to an inspection',
@@ -445,36 +499,57 @@ function quoteShell() {
   const d = document.createElement('div');
   d.innerHTML = '' +
   '<div class="scrim" data-scrim></div>' +
-  '<aside class="drawer" data-drawer role="dialog" aria-modal="true" aria-label="' + t('quote') + '">' +
+  '<aside class="drawer" id="quote-drawer" data-drawer role="dialog" aria-modal="true" aria-label="' + t('quote') + '">' +
     '<div class="drawer__h">' + ic('quote') +
       '<span><b>' + t('quote') + '</b><span data-qcount>0 ' + t('products') + '</span></span>' +
-      '<button class="drawer__x" data-close-quote aria-label="' + t('close') + '">' + ic('x') + '</button>' +
+      '<button class="drawer__x drawer__min" data-close-quote aria-label="' + t('collapse') + '" title="' + t('collapse') + '">' + ic('chevR') + '</button>' +
     '</div>' +
     '<div class="drawer__body" data-qbody></div>' +
     '<div class="drawer__foot" data-qfoot hidden></div>' +
   '</aside>' +
+  '<button class="qtab" data-qtab type="button" aria-controls="quote-drawer" aria-expanded="false">' +
+    '<span class="qtab__ico">' + ic('quote') + '<span class="qtab__n" data-qtab-n hidden>0</span></span>' +
+    '<span class="qtab__lbl">' + t('quote') + '</span>' +
+  '</button>' +
   '<div class="toast" data-toast>' + ic('check') + '<span data-toast-t></span></div>' +
   '<div class="modal" data-modal><div class="scrim" data-modal-scrim></div><div class="modal__box" data-modal-box></div></div>';
   document.body.appendChild(d);
   el('[data-scrim]').addEventListener('click', closeQuote);
   el('[data-close-quote]').addEventListener('click', closeQuote);
+  el('[data-qtab]').addEventListener('click', openQuote);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && el('[data-drawer]').hasAttribute('data-open')) closeQuote();
+  });
   el('[data-modal-scrim]').addEventListener('click', function () { el('[data-modal]').removeAttribute('data-open'); });
 }
 function openQuote() {
   quoteShell(); paintQuote();
   el('[data-drawer]').setAttribute('data-open', '');
   el('[data-scrim]').setAttribute('data-open', '');
+  const tab = el('[data-qtab]');
+  if (tab) { tab.setAttribute('data-hidden', ''); tab.setAttribute('aria-expanded', 'true'); }
   document.body.style.overflow = 'hidden';
 }
 function closeQuote() {
   const d = el('[data-drawer]'); if (!d) return;
   d.removeAttribute('data-open'); el('[data-scrim]').removeAttribute('data-open');
+  const tab = el('[data-qtab]');
+  if (tab) { tab.removeAttribute('data-hidden'); tab.setAttribute('aria-expanded', 'false'); }
   document.body.style.overflow = '';
 }
 function paintQuoteCount() {
   const n = S.quote.reduce(function (a, q) { return a + q.n; }, 0);
-  const b = el('[data-qn]'); if (!b) return;
-  b.textContent = n; b.hidden = n === 0;
+  const b = el('[data-qn]');
+  if (b) { b.textContent = n; b.hidden = n === 0; }
+  const tn = el('[data-qtab-n]');
+  if (tn) { tn.textContent = n; tn.hidden = n === 0; }
+  const tab = el('[data-qtab]');
+  if (tab) tab.classList.toggle('qtab--full', n > 0);
+  if (tab && n > 0) {
+    tab.classList.remove('qtab--bumped');
+    void tab.offsetWidth;
+    tab.classList.add('qtab--bumped');
+  }
 }
 function paintQuote() {
   const body = el('[data-qbody]'), foot = el('[data-qfoot]');
@@ -617,9 +692,21 @@ function reveal() {
 window.reveal = reveal;
 
 /* ---------------- Boot ---------------- */
+function stickyHeader() {
+  const h = el('.hdr'); if (!h) return;
+  let on = false;
+  const upd = function () {
+    const want = window.scrollY > 12;
+    if (want === on) return;
+    on = want;
+    if (on) h.setAttribute('data-stuck', ''); else h.removeAttribute('data-stuck');
+  };
+  window.addEventListener('scroll', upd, { passive: true });
+  upd();
+}
 function boot() {
   document.documentElement.lang = LANG === 'en' ? 'en' : 'nb';
-  header(); footer(); quoteShell(); wire(); reveal();
+  header(); footer(); quoteShell(); wire(); reveal(); stickyHeader();
   els('[data-i18n]').forEach(function (n) { n.textContent = t(n.dataset.i18n); });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

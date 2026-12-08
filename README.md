@@ -136,6 +136,12 @@ product data has to come from Temana.
   industry photographs are free stock from Pexels, standing in until Temana supplies
   their own. They are illustrative and would be replaced before launch.
 - Quote contents, language and the demo login persist in `localStorage`.
+- Icons are hand-drawn SVG, then optically normalised: each one was measured with
+  `getBBox()` and is recentred on 12,12, with pictograms scaled to a common 18-unit
+  size so they carry equal weight inside a chip. The transform table in `app.js` is
+  generated from those measurements, not hand-tuned.
+- Photographs carry a neutral scrim, not a blue one, and only where text sits, so the
+  images keep their own colour.
 - Tested in Chromium at 1440px and on iPhone 13: no JavaScript errors, no horizontal
   overflow, reduced-motion respected.
 - Published to GitHub Pages from the working branch.
