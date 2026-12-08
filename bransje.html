@@ -111,15 +111,24 @@
   /* stats */
   var inStock = prods.filter(function (p) { return p.stock === 'lager'; }).length;
   var eco = prods.filter(function (p) { return p.eco; }).length;
+  var groupsHere = prods.reduce(function (a, p) { if (a.indexOf(p.group) < 0) a.push(p.group); return a; }, []).length;
   var stats = lang === 'en'
     ? [['box', prods.length + ' products', 'Selected for this industry'],
        ['clock', inStock + ' in stock', 'Shipped from Ålgård at short notice'],
-       ['file', prods.filter(function (p) { return p.sds; }).length + ' data sheets', 'Download without calling us'],
-       ['leaf', eco + ' ecolabelled', 'For tenders with environmental requirements']]
+       ['file', prods.filter(function (p) { return p.sds; }).length + ' data sheets', 'Download without calling us']]
     : [['box', prods.length + ' produkter', 'Valgt ut for denne bransjen'],
        ['clock', inStock + ' på lager', 'Sendes fra Ålgård på kort varsel'],
-       ['file', prods.filter(function (p) { return p.sds; }).length + ' datablad', 'Lastes ned uten å ringe oss'],
-       ['leaf', eco + ' miljømerket', 'For anbud med miljøkrav']];
+       ['file', prods.filter(function (p) { return p.sds; }).length + ' datablad', 'Lastes ned uten å ringe oss']];
+  /* only claim the ecolabel stat when there is something to claim */
+  if (eco > 0) {
+    stats.push(lang === 'en'
+      ? ['leaf', eco + ' ecolabelled', 'For tenders with environmental requirements']
+      : ['leaf', eco + ' miljømerket', 'For anbud med miljøkrav']);
+  } else {
+    stats.push(lang === 'en'
+      ? ['tag', groupsHere + ' product groups', 'One supplier for the whole requirement']
+      : ['tag', groupsHere + ' produktgrupper', 'Én leverandør for hele behovet']);
+  }
   el('[data-stats]').innerHTML = stats.map(function (r) {
     return '<div class="bstat">' + ic(r[0]) + '<div><b>' + r[1] + '</b><span>' + r[2] + '</span></div></div>';
   }).join('');
