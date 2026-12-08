@@ -16,6 +16,7 @@
 <main id="main">
 
   <section class="bhero">
+    <div class="bhero__bg" data-bbg></div>
     <div class="wrap"><div class="bhero__in">
       <div>
         <p class="eyebrow" data-eyebrow></p>
@@ -95,6 +96,9 @@
   document.querySelectorAll('[data-x]').forEach(function (n) { n.textContent = t(n.dataset.x); });
 
   document.title = name + ' – Temana Industri';
+  if (s.photo) {
+    el('[data-bbg]').innerHTML = '<img src="' + s.photo + '" alt="" width="960" height="720" fetchpriority="high">';
+  }
   el('[data-eyebrow]').textContent = lang === 'en' ? 'Industry' : 'Bransje';
   el('[data-h1]').textContent = name;
   el('[data-lead]').textContent = lang === 'en' ? s.leadEn : s.leadNo;

@@ -102,7 +102,8 @@ NyttSyn reference does.
 ## Important: what is real and what is not
 
 **Real, taken from temana.no:** company details, all product names, product groups,
-category structure, product images, and the product descriptions that exist on their
+category structure, the Temana logo, the brand colours, the warehouse photograph used
+in the hero, 45 product photographs, and the product descriptions that exist on their
 site.
 
 **Illustrative demo data:** prices and contract prices, article numbers, pH values,
@@ -126,12 +127,18 @@ product data has to come from Temana.
 - `assets/js/app.js` — i18n, header and footer, search, quote drawer, product card.
 - `assets/css/temana.css` — design tokens and components. Instrument Sans with
   IBM Plex Mono for article numbers and figures.
-- Product images are referenced from `www.temana.no` rather than bundled, because the
-  build environment could not download them. They load normally in a browser. For a
-  client hand-off these should be downloaded and optimised.
+- `assets/img/brand/` — the Temana logo, background removed, in a dark and a white
+  version. Brand colours are sampled from it: `#0068B3` blue and `#00BCE4` cyan.
+- `assets/img/products/` — 45 product photographs downloaded from temana.no and
+  optimised from 10.6 MB to 2.6 MB. Any product without one falls back to a branded
+  placeholder.
+- `assets/img/photo/` — the hero uses Temana's own warehouse photograph. The nine
+  industry photographs are free stock from Pexels, standing in until Temana supplies
+  their own. They are illustrative and would be replaced before launch.
 - Quote contents, language and the demo login persist in `localStorage`.
 - Tested in Chromium at 1440px and on iPhone 13: no JavaScript errors, no horizontal
   overflow, reduced-motion respected.
+- Published to GitHub Pages from the working branch.
 
 ## Known gaps
 

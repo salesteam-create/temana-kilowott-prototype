@@ -89,7 +89,14 @@ const STR = {
     demoSdsP:'I den ferdige løsningen lastes sikkerhetsdatabladet ned som PDF her, alltid i gjeldende versjon. Dette er en prototype, så dokumentet er ikke lagt inn.',
     docVersion:'Versjon', docDate:'Revidert', docLang:'Språk', docFormat:'Format', docFmt:'PDF, 6 sider',
     demoBar:'Prototype for Temana Industri. Produktnavn og bilder er hentet fra temana.no. Priser, artikkelnumre, pH-verdier, faremerking og datablad er illustrasjonsdata.',
-    heroEyebrow:'Totalleverandør siden 2008',
+    heroEyebrow:'Din kjemikalieleverandør siden 2008',
+    bandEyebrow:'Næringsmiddel og industri',
+    bandTitle:'Produkter som tåler et tilsyn',
+    bandLead:'Fra skumvask og CIP i næringsmiddelproduksjon til avfetting på verkstedet. Hvert produkt kommer med oppdatert sikkerhetsdatablad, doseringsanvisning og et artikkelnummer dere kan bestille på igjen.',
+    bStat1:'produkter på lager',
+    bStat2:'bransjer vi leverer til',
+    bStat3:'datablad tilgjengelig',
+    bStat4:'timers levering i Rogaland',
     heroTitle:'Kjemikalier og renhold for proffmarkedet.',
     heroSub:'Vi lagerfører det du bruker ofte, og skaffer resten gjennom leverandørnettverket vårt. Du finner datablad, dosering og emballasje på hvert produkt, og får pris samme dag.',
     heroCta1:'Se produktkatalogen', heroCta2:'Be om pris',
@@ -136,7 +143,14 @@ const STR = {
     demoSdsP:'In the finished build the safety data sheet downloads as a PDF here, always in its current version. This is a prototype, so the document is not included.',
     docVersion:'Version', docDate:'Revised', docLang:'Language', docFormat:'Format', docFmt:'PDF, 6 pages',
     demoBar:'Prototype for Temana Industri. Product names and images are taken from temana.no. Prices, article numbers, pH values, hazard data and data sheets are illustrative.',
-    heroEyebrow:'Full-range supplier since 2008',
+    heroEyebrow:'Your chemical supplier since 2008',
+    bandEyebrow:'Food production and industry',
+    bandTitle:'Products that hold up to an inspection',
+    bandLead:'From foam cleaning and CIP in food production to degreasing on the workshop floor. Every product ships with a current safety data sheet, dosage guidance and an article number you can reorder on.',
+    bStat1:'products in stock',
+    bStat2:'industries we supply',
+    bStat3:'data sheets available',
+    bStat4:'hour delivery in Rogaland',
     heroTitle:'Chemicals and cleaning for the professional market.',
     heroSub:'We stock what you use often and source the rest through our supplier network. Every product carries its data sheet, dosage and pack sizes, and you get a price the same day.',
     heroCta1:'Browse the catalogue', heroCta2:'Request a price',
@@ -279,8 +293,8 @@ function header() {
       '</span>' +
     '</div></div>' +
     '<div class="hdr__main"><div class="wrap">' +
-      '<a class="logo" href="index.html"><span class="logo__mark">T</span>' +
-        '<span class="logo__txt"><b>TEMANA</b><span>INDUSTRI AS</span></span></a>' +
+      '<a class="logo" href="index.html" aria-label="Temana Industri AS">' +
+        '<img class="logo__img" src="assets/img/brand/logo.png" alt="Temana Industri AS" width="640" height="254"></a>' +
       '<nav class="nav" aria-label="Hovedmeny">' +
         '<div class="nav__item"><button class="nav__btn" data-mega="seg" aria-expanded="false">' + t('navSeg') + ic('chevD') + '</button>' +
           '<div class="mega" data-mega-p="seg"><div class="mega__grid">' + segs + '</div>' +
@@ -399,8 +413,8 @@ function footer() {
   '<footer class="ftr"><div class="wrap">' +
     '<div class="ftr__grid">' +
       '<div>' +
-        '<a class="logo" href="index.html"><span class="logo__mark">T</span>' +
-          '<span class="logo__txt"><b>TEMANA</b><span>INDUSTRI AS</span></span></a>' +
+        '<a class="logo" href="index.html" aria-label="Temana Industri AS">' +
+          '<img class="logo__img" src="assets/img/brand/logo-white.png" alt="Temana Industri AS" width="640" height="254"></a>' +
         '<p class="ftr__about">' + t('ftrAbout') + '</p>' +
       '</div>' +
       '<div><h4>' + t('ftrSeg') + '</h4><ul>' +
@@ -611,5 +625,25 @@ function boot() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
 
-window.TApp = { S: S, addToQuote: addToQuote, openQuote: openQuote, card: card, reveal: reveal, segIcon: segIcon };
+function rail(root) {
+  root = root || document;
+  root.querySelectorAll('[data-rail]').forEach(function (r) {
+    const tr = r.querySelector('[data-rail-track], .rail__track');
+    const prev = r.querySelector('[data-rail-prev]'), next = r.querySelector('[data-rail-next]');
+    if (!tr || !prev || !next) return;
+    function step() { const c = tr.firstElementChild; return c ? c.getBoundingClientRect().width + 16 : 280; }
+    function upd() {
+      const max = tr.scrollWidth - tr.clientWidth - 2;
+      prev.disabled = tr.scrollLeft <= 2;
+      next.disabled = tr.scrollLeft >= max;
+    }
+    prev.addEventListener('click', function () { tr.scrollLeft -= step(); });
+    next.addEventListener('click', function () { tr.scrollLeft += step(); });
+    tr.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  });
+}
+
+window.TApp = { S: S, rail: rail, addToQuote: addToQuote, openQuote: openQuote, card: card, reveal: reveal, segIcon: segIcon };
 })();

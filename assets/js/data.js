@@ -2,7 +2,7 @@
    Product names, categories and images are taken from temana.no.
    Specs, article numbers, prices, stock and SDS metadata are ILLUSTRATIVE demo data. */
 
-const IMGBASE = 'https://www.temana.no/wp/wp-content/uploads/';
+const IMGBASE = 'assets/img/products/';
 
 const T = {
   company: {
@@ -18,31 +18,31 @@ const T = {
 
   /* Industry segments — the new primary navigation axis */
   segments: [
-    { id: 'storkjokken', no: 'Storkjøkken og storhusholdning', en: 'Commercial kitchens', icon: 'pot',
+    { id: 'storkjokken', no: 'Storkjøkken og storhusholdning', en: 'Commercial kitchens', icon: 'pot', photo: 'assets/img/photo/seg-storkjokken-hi.jpg',
       leadNo: 'Oppvask, grovrengjøring, overflatedesinfeksjon og HACCP-dokumentasjon for kjøkken i drift.',
       leadEn: 'Dishwashing, heavy-duty cleaning, surface disinfection and HACCP documentation for working kitchens.' },
-    { id: 'naeringsmiddel', no: 'Næringsmiddelindustri', en: 'Food production', icon: 'factory',
+    { id: 'naeringsmiddel', no: 'Næringsmiddelindustri', en: 'Food production', icon: 'factory', photo: 'assets/img/photo/seg-naeringsmiddel-hi.jpg',
       leadNo: 'Skumvask, CIP, desinfeksjon og syrer godkjent for bruk i næringsmiddelproduksjon.',
       leadEn: 'Foam cleaning, CIP, disinfection and acids approved for food production environments.' },
-    { id: 'transport', no: 'Transport og bilpleie', en: 'Transport and vehicle care', icon: 'truck',
+    { id: 'transport', no: 'Transport og bilpleie', en: 'Transport and vehicle care', icon: 'truck', photo: 'assets/img/photo/seg-transport-hi.jpg',
       leadNo: 'Forvask, kaldavfetting, spylervæske og innvendig pleie for verksted og vaskehall.',
       leadEn: 'Pre-wash, cold degreasing, screen wash and interior care for workshops and wash bays.' },
-    { id: 'landbruk', no: 'Landbruk', en: 'Agriculture', icon: 'leaf',
+    { id: 'landbruk', no: 'Landbruk', en: 'Agriculture', icon: 'leaf', photo: 'assets/img/photo/seg-landbruk-hi.jpg',
       leadNo: 'Tank- og sirkulasjonsvask, jurpleie, syrer og desinfeksjon for fjøs og melkerom.',
       leadEn: 'Tank and circulation cleaning, acids and disinfection for barns and milking parlours.' },
-    { id: 'marine', no: 'Skip, offshore og båt', en: 'Marine and offshore', icon: 'anchor',
+    { id: 'marine', no: 'Skip, offshore og båt', en: 'Marine and offshore', icon: 'anchor', photo: 'assets/img/photo/seg-marine-hi.jpg',
       leadNo: 'Allvask, jordslagsmiddel og impregnering som tåler sjø, salt og hardt vær.',
       leadEn: 'All-purpose wash, mould removers and impregnation built for salt, sea and hard weather.' },
-    { id: 'industri', no: 'Industri og verksted', en: 'Industry and workshop', icon: 'gear',
+    { id: 'industri', no: 'Industri og verksted', en: 'Industry and workshop', icon: 'gear', photo: 'assets/img/photo/seg-industri-hi.jpg',
       leadNo: 'Avfetting, metallrens, sveisespray, skjæreolje og rustbeskyttelse.',
       leadEn: 'Degreasing, metal cleaning, welding spray, cutting oil and corrosion protection.' },
-    { id: 'renhold', no: 'Renholdsbedrifter', en: 'Cleaning contractors', icon: 'spray',
+    { id: 'renhold', no: 'Renholdsbedrifter', en: 'Cleaning contractors', icon: 'spray', photo: 'assets/img/photo/seg-renhold-hi.jpg',
       leadNo: 'Komplett sortiment til daglig renhold, med doseringsplaner og Svanemerkede alternativer.',
       leadEn: 'A full range for daily cleaning, with dosing plans and Nordic Swan labelled options.' },
-    { id: 'helse', no: 'Helse og institusjon', en: 'Healthcare and institutions', icon: 'cross',
+    { id: 'helse', no: 'Helse og institusjon', en: 'Healthcare and institutions', icon: 'cross', photo: 'assets/img/photo/seg-helse-hi.jpg',
       leadNo: 'Desinfeksjon, håndhygiene og dokumenterte rutiner for sykehjem, legekontor og institusjon.',
       leadEn: 'Disinfection, hand hygiene and documented routines for care homes, clinics and institutions.' },
-    { id: 'bygg', no: 'Bygg og entreprenør', en: 'Construction', icon: 'helmet',
+    { id: 'bygg', no: 'Bygg og entreprenør', en: 'Construction', icon: 'helmet', photo: 'assets/img/photo/seg-bygg-hi.jpg',
       leadNo: 'Byggvask, graffitifjerning, sementslørfjerner og håndrens for byggeplass.',
       leadEn: 'Builders cleans, graffiti removal, cement film removers and hand cleaners for site.' }
   ],
@@ -660,5 +660,5 @@ T.byId = function (id) { return T.products.find(function (p) { return p.id === i
 T.bySeg = function (seg) { return T.products.filter(function (p) { return p.segs.indexOf(seg) > -1; }); };
 T.seg = function (id) { return T.segments.find(function (s) { return s.id === id; }); };
 T.group = function (id) { return T.groups.find(function (g) { return g.id === id; }); };
-T.imgUrl = function (p) { return p.img ? IMGBASE + p.img + '-324x324.jpg' : null; };
+T.imgUrl = function (p) { return p.img ? IMGBASE + p.img + '.jpg' : null; };
 T.from = function (p) { return Math.min.apply(null, p.packs.map(function (k) { return k.net; })); };

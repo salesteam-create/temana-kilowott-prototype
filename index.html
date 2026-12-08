@@ -16,7 +16,8 @@
 <main id="main">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero hero--photo">
+    <div class="hero__bg"><img src="assets/img/photo/hero-warehouse.jpg" alt="" width="1024" height="683" fetchpriority="high"></div>
     <div class="wrap"><div class="hero__grid">
       <div>
         <p class="eyebrow" data-x="heroEyebrow"></p>
@@ -35,6 +36,9 @@
       </div>
     </div></div>
   </section>
+
+  <!-- TAGLINE -->
+  <div class="tagline" aria-hidden="true"><div class="tagline__in" data-tagline></div></div>
 
   <!-- TRUST -->
   <section class="trust"><div class="wrap"><div class="trust__grid" data-trust></div></div></section>
@@ -57,16 +61,35 @@
   <!-- POPULAR -->
   <section class="section section--sand">
     <div class="wrap">
-      <div class="sec-head sec-head--row reveal">
-        <div>
-          <p class="eyebrow" data-x="navCat"></p>
-          <h2 class="h-xl" data-x="popTitle"></h2>
-          <p data-x="popLead"></p>
+      <div class="rail" data-rail>
+        <div class="sec-head sec-head--row reveal">
+          <div>
+            <p class="eyebrow" data-x="navCat"></p>
+            <h2 class="h-xl" data-x="popTitle"></h2>
+            <p data-x="popLead"></p>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;flex:none">
+            <div class="rail__nav">
+              <button class="rail__btn rail__btn--prev" data-rail-prev aria-label="Forrige"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <button class="rail__btn" data-rail-next aria-label="Neste"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+            <a class="btn btn--outline btn--sm" href="katalog.html"><span data-x="seeAll"></span></a>
+          </div>
         </div>
-        <a class="btn btn--outline btn--sm" href="katalog.html"><span data-x="seeAll"></span></a>
+        <div class="rail__track reveal" data-pop></div>
       </div>
-      <div class="pgrid reveal" data-pop></div>
     </div>
+  </section>
+
+  <!-- EDITORIAL BAND -->
+  <section class="band">
+    <div class="band__bg"><img src="assets/img/photo/band-production.jpg" alt="" loading="lazy" width="1600" height="760"></div>
+    <div class="wrap"><div class="band__in reveal">
+      <p class="eyebrow" data-x="bandEyebrow"></p>
+      <h2 class="h-xl" data-x="bandTitle"></h2>
+      <p data-x="bandLead"></p>
+      <div class="band__stats" data-band></div>
+    </div></div>
   </section>
 
   <!-- REORDER / ACCOUNT -->
@@ -146,19 +169,40 @@
     return '<div class="trust__i">' + ic(r[0]) + '<div><b>' + r[1] + '</b><span>' + r[2] + '</span></div></div>';
   }).join('');
 
+  /* tagline marquee */
+  var tags = lang === 'en'
+    ? ['Your chemical supplier', 'Stocked in Ålgård', 'Safety data sheet on every product', 'Delivery across Norway', 'Professional market only']
+    : ['Din kjemikalieleverandør', 'Lagerført på Ålgård', 'Datablad på hvert produkt', 'Leveranse i hele Norge', 'Kun proffmarkedet'];
+  el('[data-tagline]').innerHTML = tags.concat(tags).map(function (x) {
+    return '<span>' + esc(x) + '</span>'; }).join('');
+
   /* segment cards */
   el('[data-segs]').innerHTML = T.segments.map(function (s, i) {
-    return '<a class="segcard reveal reveal-d' + (i % 3) + '" href="bransje.html?b=' + s.id + '">' +
-      '<span class="segcard__ico">' + ic(TApp.segIcon(s.id)) + '</span>' +
-      '<h3>' + esc(L(s)) + '</h3>' +
-      '<p>' + esc(lang === 'en' ? s.leadEn : s.leadNo) + '</p>' +
-      '<span class="segcard__foot"><span class="segcard__n">' + T.bySeg(s.id).length + ' ' + t('products') + '</span>' +
-      '<span class="segcard__go">' + ic('arrow') + '</span></span></a>';
+    var media = s.photo
+      ? '<img src="' + s.photo + '" alt="" loading="lazy" width="960" height="720">'
+      : '';
+    return '<a class="segcard segcard--photo reveal reveal-d' + (i % 3) + '" href="bransje.html?b=' + s.id + '">' +
+      '<span class="segcard__media">' + media +
+        '<span class="segcard__badge">' + ic(TApp.segIcon(s.id)) + '</span>' +
+        '<h3>' + esc(L(s)) + '</h3></span>' +
+      '<span class="segcard__body">' +
+        '<p>' + esc(lang === 'en' ? s.leadEn : s.leadNo) + '</p>' +
+        '<span class="segcard__foot"><span class="segcard__n">' + T.bySeg(s.id).length + ' ' + t('products') + '</span>' +
+        '<span class="segcard__go">' + ic('arrow') + '</span></span>' +
+      '</span></a>';
   }).join('');
 
   /* most ordered */
   var pop = T.products.filter(function (p) { return p.popular; }).slice(0, 8);
   el('[data-pop]').innerHTML = pop.map(card).join('');
+
+  /* editorial band stats */
+  el('[data-band]').innerHTML = [
+    [T.products.filter(function (p) { return p.stock === 'lager'; }).length, t('bStat1')],
+    [T.segments.length, t('bStat2')],
+    [T.products.filter(function (p) { return p.sds; }).length, t('bStat3')],
+    ['24', t('bStat4')]
+  ].map(function (r) { return '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('');
 
   /* account / reorder */
   var last = ['ecoforce-kraft','tias-klar-5l','naturell-handrens','handrens-ekstra'].map(T.byId).filter(Boolean);
@@ -209,6 +253,7 @@
     return '<div class="sdsrow">' + ic('file') + '<b>' + esc(p.name) + '</b><span>SDS v4.2</span></div>';
   }).join('');
 
+  TApp.rail();
   TApp.reveal();
 })();
 </script>
