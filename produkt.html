@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produkt – Temana Industri</title>
+<meta name="description" content="Produktinformasjon, emballasje, dosering og sikkerhetsdatablad fra Temana Industri.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/temana.css">
+</head>
+<body>
+<a class="skip" href="#main">Hopp til innhold</a>
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" data-crumbs aria-label="Brødsmuler"></nav>
+    <section class="pdp" data-pdp></section>
+
+    <section class="ptabs">
+      <div class="ptabs__nav" data-tabnav></div>
+      <div class="ptabs__pane on" data-pane="0"></div>
+      <div class="ptabs__pane" data-pane="1"></div>
+      <div class="ptabs__pane" data-pane="2"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head sec-head--row reveal">
+        <h2 class="h-lg" data-x="relatedT"></h2>
+        <a class="btn btn--outline btn--sm" data-rel-all></a>
+      </div>
+      <div class="pgrid reveal" data-related></div>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var lang = getLang(), S = TApp.S;
+  var id = new URLSearchParams(location.search).get('id') || 'ecoforce-kraft';
+  var p = T.byId(id) || T.products[0];
+  var g = T.group(p.group);
+  var seg = T.seg(p.segs[0]);
+  var sel = p.packs[0];
+  var qty = 1;
+
+  document.querySelectorAll('[data-x]').forEach(function (n) { n.textContent = t(n.dataset.x); });
+  document.title = p.name + ' – Temana Industri';
+
+  el('[data-crumbs]').innerHTML =
+    '<a href="index.html">' + (lang === 'en' ? 'Home' : 'Hjem') + '</a><span class="sep">/</span>' +
+    '<a href="katalog.html">' + (lang === 'en' ? 'Catalogue' : 'Katalog') + '</a><span class="sep">/</span>' +
+    '<a href="katalog.html?g=' + p.group + '">' + esc(L(g)) + '</a><span class="sep">/</span>' +
+    '<span>' + esc(p.name) + '</span>';
+
+  /* ---------- main block ---------- */
+  function priceBlock(pk) {
+    if (!S.user) return '<span class="ask">' + t('askPrice') + '</span>';
+    return '<b>' + kr(pk.net) + '</b><s>' + kr(pk.list) + '</s>';
+  }
+
+  function render() {
+    var u = T.imgUrl(p);
+    el('[data-pdp]').innerHTML =
+    '<div class="pdp__media">' +
+      '<div class="pdp__stage">' +
+        '<span class="pdp__flags">' +
+          (p.eco ? '<span class="chip chip--eco">' + ic('leaf') + L(T.labels[p.eco]) + '</span>' : '') +
+          (p.stock === 'lager'
+            ? '<span class="chip chip--stock"><i class="dot"></i>' + t('inStock') + '</span>'
+            : '<span class="chip chip--order">' + t('onOrder') + '</span>') +
+        '</span>' +
+        pimg(p) +
+      '</div>' +
+      '<div class="docs">' +
+        (p.sds ? '<button class="doc" data-sds>' +
+          '<span class="doc__ico">' + ic('file') + '</span>' +
+          '<span><b>' + t('sds') + '</b><span>' + esc(p.name) + ' · v4.2 · PDF</span></span>' +
+          '<span class="doc__go">' + ic('dl') + '</span></button>' : '') +
+        '<button class="doc" data-sds>' +
+          '<span class="doc__ico">' + ic('box') + '</span>' +
+          '<span><b>' + t('tds') + '</b><span>' + (lang === 'en' ? 'Technical specification and application' : 'Teknisk spesifikasjon og bruksområde') + ' · PDF</span></span>' +
+          '<span class="doc__go">' + ic('dl') + '</span></button>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="pdp__info">' +
+      '<span class="pdp__grp"><a href="katalog.html?g=' + p.group + '">' + esc(L(g)) + '</a></span>' +
+      '<h1>' + esc(p.name) + '</h1>' +
+      '<p class="pdp__desc">' + esc(L(p).desc) + '</p>' +
+      '<div class="pdp__uses">' + L(p).uses.map(function (x) {
+        return '<span class="chip chip--brand">' + esc(x) + '</span>'; }).join('') + '</div>' +
+
+      (p.hz.length
+        ? '<div class="hazbox"><div class="hazbox__h">' + ic('alert') +
+            (lang === 'en' ? 'Hazard labelling' : 'Faremerking') + '</div>' +
+            '<div class="hazbox__row">' + p.hz.map(function (h) {
+              return '<span class="hazbox__one">' + ghsIcon(h, L(T.hazards[h])) + L(T.hazards[h]) + '</span>';
+            }).join('') + '</div></div>'
+        : '') +
+
+      '<div class="packs">' +
+        '<div class="packs__h"><b>' + (lang === 'en' ? 'Choose pack size' : 'Velg emballasje') + '</b>' +
+          '<span class="muted" style="font-size:12.5px">' + (S.user ? t('exVat') : t('askPrice')) + '</span></div>' +
+        p.packs.map(function (pk, i) {
+          return '<label class="pack"' + (i === 0 ? ' data-sel' : '') + ' data-pack="' + pk.sku + '">' +
+            '<input type="radio" name="pack" value="' + pk.sku + '"' + (i === 0 ? ' checked' : '') + '>' +
+            '<span class="pack__radio"></span>' +
+            '<span><span class="pack__size">' + esc(pk.size) + '</span>' +
+              '<span class="pack__sku">' + (lang === 'en' ? 'Art. no.' : 'Art.nr.') + ' ' + esc(pk.sku) + '</span></span>' +
+            '<span class="pack__price">' + priceBlock(pk) + '</span></label>';
+        }).join('') +
+      '</div>' +
+
+      '<div class="buybar">' +
+        '<span class="qty">' +
+          '<button data-qd aria-label="-">' + ic('minus') + '</button>' +
+          '<input type="number" value="1" min="1" max="999" data-qty aria-label="Antall">' +
+          '<button data-qi aria-label="+">' + ic('plus') + '</button>' +
+        '</span>' +
+        '<button class="btn btn--accent" data-padd style="flex:1;min-width:200px">' + t('addQuote') + ic('plus') + '</button>' +
+      '</div>' +
+
+      '<div class="pdp__trust">' +
+        '<div>' + ic('truck') + '<span>' + (lang === 'en'
+          ? 'Delivered across Norway. Next working day in Rogaland on stock items.'
+          : 'Leveres i hele Norge. Neste arbeidsdag i Rogaland på lagervarer.') + '</span></div>' +
+        '<div>' + ic('file') + '<span>' + (lang === 'en'
+          ? 'Current safety data sheet included with every delivery and always available here.'
+          : 'Oppdatert sikkerhetsdatablad følger hver leveranse og er alltid tilgjengelig her.') + '</span></div>' +
+        '<div>' + ic('phone') + '<span>' + (lang === 'en'
+          ? 'Unsure about dosage or which product fits? Call ' : 'Usikker på dosering eller valg av produkt? Ring ') +
+          '<a href="tel:' + T.company.phoneHref + '" style="color:var(--brand-2);font-weight:600">' + T.company.phone + '</a>.</span></div>' +
+        (!S.user ? '<div>' + ic('tag') + '<span>' + (lang === 'en'
+          ? 'Account customers see their contract price here. '
+          : 'Avtalekunder ser sin pris her. ') +
+          '<button data-login-3 style="color:var(--brand-2);font-weight:600;text-decoration:underline">' + t('login') + '</button></span></div>' : '') +
+      '</div>' +
+    '</div>';
+
+    wireMain();
+  }
+
+  function wireMain() {
+    els('[data-pack]').forEach(function (lab) {
+      lab.addEventListener('click', function () {
+        els('[data-pack]').forEach(function (x) { x.removeAttribute('data-sel'); });
+        lab.setAttribute('data-sel', '');
+        sel = p.packs.find(function (k) { return k.sku === lab.dataset.pack; });
+      });
+    });
+    var qi = el('[data-qty]');
+    el('[data-qi]').addEventListener('click', function () { qi.value = Math.min(999, (+qi.value || 1) + 1); qty = +qi.value; });
+    el('[data-qd]').addEventListener('click', function () { qi.value = Math.max(1, (+qi.value || 1) - 1); qty = +qi.value; });
+    qi.addEventListener('change', function () { qi.value = Math.max(1, Math.min(999, +qi.value || 1)); qty = +qi.value; });
+    el('[data-padd]').addEventListener('click', function () {
+      TApp.addToQuote(p.id, sel.sku, +qi.value || 1);
+      setTimeout(TApp.openQuote, 380);
+    });
+    els('[data-sds]').forEach(function (b) { b.addEventListener('click', function () { sdsModal(p); }); });
+    var l3 = el('[data-login-3]');
+    l3 && l3.addEventListener('click', function () { el('[data-login]').click(); });
+  }
+
+  render();
+
+  /* ---------- tabs ---------- */
+  var tabs = [t('specs'), t('dosage'), t('docs')];
+  el('[data-tabnav]').innerHTML = tabs.map(function (x, i) {
+    return '<button class="pill' + (i === 0 ? ' is-active' : '') + '" data-tab="' + i + '">' + x + '</button>';
+  }).join('');
+
+  /* specs */
+  var rows = [
+    [lang === 'en' ? 'Product group' : 'Produktgruppe', L(g), true],
+    [lang === 'en' ? 'Industries' : 'Bransjer', p.segs.map(function (x) { return L(T.seg(x)); }).join(', '), true],
+    ['pH', p.ph != null ? String(p.ph) : '–', false],
+    [lang === 'en' ? 'Pack sizes' : 'Emballasje', p.packs.map(function (k) { return k.size; }).join(' · '), false],
+    [lang === 'en' ? 'Article numbers' : 'Artikkelnumre', p.packs.map(function (k) { return k.sku; }).join(' · '), false],
+    [lang === 'en' ? 'Ecolabel' : 'Miljømerke', p.eco ? L(T.labels[p.eco]) : '–', true],
+    [lang === 'en' ? 'Hazard labelling' : 'Faremerking', p.hz.length ? p.hz.join(' · ') : (lang === 'en' ? 'None' : 'Ingen'), false],
+    [lang === 'en' ? 'Availability' : 'Tilgjengelighet', p.stock === 'lager' ? t('inStock') : t('onOrder'), true],
+    [lang === 'en' ? 'Safety data sheet' : 'Sikkerhetsdatablad', p.sds ? (lang === 'en' ? 'Available' : 'Tilgjengelig') : '–', true],
+    [lang === 'en' ? 'Supplier' : 'Leverandør', 'Temana Industri AS', true]
+  ];
+  el('[data-pane="0"]').innerHTML =
+    '<p class="lead" style="margin:0 0 26px">' + esc(L(p).desc) + '</p>' +
+    '<div class="spec">' + rows.map(function (r) {
+      return '<div><span>' + esc(r[0]) + '</span><b' + (r[2] ? ' class="txt"' : '') + '>' + esc(r[1]) + '</b></div>';
+    }).join('') + '</div>';
+
+  /* dosage calculator */
+  var d = p.dose;
+  el('[data-pane="1"]').innerHTML = d
+    ? '<div class="calc">' +
+        '<div class="calc__h"><b>' + t('calcT') + '</b><p>' + t('calcP') + '</p></div>' +
+        '<div class="calc__body">' +
+          '<div class="calc__row">' +
+            '<div class="field"><label for="cv">' + t('calcArea') + ' (' + (lang === 'en' ? 'litres of working solution' : 'liter bruksløsning') + ')</label>' +
+              '<input type="number" id="cv" value="100" min="1" data-cv></div>' +
+            '<div class="field"><label for="cd">' + t('calcDose') + '</label>' +
+              '<input type="number" id="cd" value="' + d.min + '" min="0.1" max="100" step="0.1" data-cd></div>' +
+          '</div>' +
+          '<div class="calc__out">' +
+            '<div><b data-cneed>–</b><span>' + t('calcNeed') + '</span></div>' +
+            '<div><b data-cpacks>–</b><span>' + t('calcPacks') + ' (' + esc(p.packs[p.packs.length - 1].size) + ')</span></div>' +
+            '<div><b data-cwater>–</b><span>' + t('calcWater') + '</span></div>' +
+          '</div>' +
+          '<p class="calc__note">' + ic('info') + ' ' + esc(lang === 'en' ? d.en : d.no) + '. ' + t('calcNote') + '</p>' +
+          '<button class="btn btn--brand btn--sm" data-cadd>' + t('addQuote') + ic('plus') + '</button>' +
+        '</div>' +
+      '</div>'
+    : '<p class="lead" style="margin:0">' + (lang === 'en'
+        ? 'This product is supplied ready to use and is not diluted. Follow the instructions on the label.'
+        : 'Produktet leveres bruksklart og skal ikke fortynnes. Følg anvisningen på etiketten.') + '</p>';
+
+  if (d) {
+    var cv = el('[data-cv]'), cd = el('[data-cd]');
+    var biggest = p.packs[p.packs.length - 1];
+    function calc() {
+      var vol = Math.max(1, +cv.value || 0), pct = Math.max(0.1, +cd.value || 0);
+      var need = vol * pct / 100;
+      var unit = parseFloat(String(biggest.size).replace(',', '.')) || 1;
+      var packs = Math.max(1, Math.ceil(need / unit));
+      el('[data-cneed]').textContent = (need < 1 ? need.toFixed(2) : need.toFixed(1)) + ' L';
+      el('[data-cpacks]').textContent = packs;
+      el('[data-cwater]').textContent = vol + ' L';
+      return packs;
+    }
+    cv.addEventListener('input', calc); cd.addEventListener('input', calc); calc();
+    el('[data-cadd]').addEventListener('click', function () {
+      TApp.addToQuote(p.id, biggest.sku, calc());
+      setTimeout(TApp.openQuote, 380);
+    });
+  }
+
+  /* documents */
+  el('[data-pane="2"]').innerHTML =
+    '<div class="docs" style="max-width:640px;margin:0">' +
+      (p.sds ? '<button class="doc" data-sds2><span class="doc__ico">' + ic('file') + '</span>' +
+        '<span><b>' + t('sds') + '</b><span>' + (lang === 'en' ? 'Version 4.2 · revised 18.09.2026 · NO/EN' : 'Versjon 4.2 · revidert 18.09.2026 · NO/EN') + '</span></span>' +
+        '<span class="doc__go">' + ic('dl') + '</span></button>' : '') +
+      '<button class="doc" data-sds2><span class="doc__ico">' + ic('box') + '</span>' +
+        '<span><b>' + t('tds') + '</b><span>' + (lang === 'en' ? 'Technical specification and dosage · PDF' : 'Teknisk spesifikasjon og dosering · PDF') + '</span></span>' +
+        '<span class="doc__go">' + ic('dl') + '</span></button>' +
+      (p.eco ? '<button class="doc" data-sds2><span class="doc__ico">' + ic('leaf') + '</span>' +
+        '<span><b>' + L(T.labels[p.eco]) + '</b><span>' + (lang === 'en' ? 'Licence certificate · PDF' : 'Lisensbevis · PDF') + '</span></span>' +
+        '<span class="doc__go">' + ic('dl') + '</span></button>' : '') +
+    '</div>' +
+    '<p class="calc__note" style="margin-top:18px;max-width:640px">' + ic('info') + ' ' + (lang === 'en'
+      ? 'Account customers get a data sheet binder covering every product on their site, kept up to date automatically.'
+      : 'Avtalekunder får en databladperm med alle produktene de har på huset, som holdes oppdatert automatisk.') + '</p>';
+
+  els('[data-sds2]').forEach(function (b) { b.addEventListener('click', function () { sdsModal(p); }); });
+
+  els('[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      els('[data-tab]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+      els('.ptabs__pane').forEach(function (pn, i) { pn.classList.toggle('on', i === +b.dataset.tab); });
+    });
+  });
+
+  /* related */
+  var rel = T.bySeg(p.segs[0]).filter(function (x) { return x.id !== p.id; }).slice(0, 4);
+  if (rel.length < 4) {
+    rel = rel.concat(T.products.filter(function (x) {
+      return x.group === p.group && x.id !== p.id && rel.indexOf(x) < 0;
+    })).slice(0, 4);
+  }
+  el('[data-related]').innerHTML = rel.map(card).join('');
+  var ra = el('[data-rel-all]');
+  ra.href = 'katalog.html?b=' + p.segs[0];
+  ra.innerHTML = (seg ? esc(L(seg)) : t('seeAll')) + ic('arrow');
+
+  TApp.reveal();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temana Industri – Kjemikalier og renholdsprodukter til proffmarkedet</title>
+<meta name="description" content="Temana Industri AS leverer kjemikalier og renholdsprodukter til proffmarkedet i hele Norge. Lagerførte produkter, sikkerhetsdatablad og pris samme dag.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/temana.css">
+</head>
+<body>
+<a class="skip" href="#main">Hopp til innhold</a>
+<div id="site-header"></div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap"><div class="hero__grid">
+      <div>
+        <p class="eyebrow" data-x="heroEyebrow"></p>
+        <h1 class="h-xxl" data-x="heroTitle"></h1>
+        <p class="hero__sub" data-x="heroSub"></p>
+        <div class="hero__ctas">
+          <a class="btn btn--accent" href="katalog.html"><span data-x="heroCta1"></span></a>
+          <button class="btn btn--ghost-light" data-open-quote><span data-x="heroCta2"></span></button>
+        </div>
+        <div class="hero__proof" data-proof></div>
+      </div>
+      <div class="hero__card">
+        <h2 data-x="heroCardT"></h2>
+        <p data-x="heroCardP"></p>
+        <div class="segpick" data-segpick></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust"><div class="wrap"><div class="trust__grid" data-trust></div></div></section>
+
+  <!-- SEGMENTS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head sec-head--row reveal">
+        <div>
+          <p class="eyebrow" data-x="navSeg"></p>
+          <h2 class="h-xl" data-x="segTitle"></h2>
+          <p data-x="segLead"></p>
+        </div>
+        <a class="btn btn--outline btn--sm" href="katalog.html"><span data-x="seeAll"></span></a>
+      </div>
+      <div class="segs" data-segs></div>
+    </div>
+  </section>
+
+  <!-- POPULAR -->
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="sec-head sec-head--row reveal">
+        <div>
+          <p class="eyebrow" data-x="navCat"></p>
+          <h2 class="h-xl" data-x="popTitle"></h2>
+          <p data-x="popLead"></p>
+        </div>
+        <a class="btn btn--outline btn--sm" href="katalog.html"><span data-x="seeAll"></span></a>
+      </div>
+      <div class="pgrid reveal" data-pop></div>
+    </div>
+  </section>
+
+  <!-- REORDER / ACCOUNT -->
+  <section class="section">
+    <div class="wrap">
+      <div class="acct reveal" data-acct></div>
+    </div>
+  </section>
+
+  <!-- SDS LIBRARY -->
+  <section class="section section--tight" id="datablad">
+    <div class="wrap">
+      <div class="sdsbox reveal">
+        <div>
+          <p class="eyebrow" data-x="navSds"></p>
+          <h2 class="h-xl" data-x="sdsTitle"></h2>
+          <p data-x="sdsLead"></p>
+          <a class="btn btn--accent" href="katalog.html#datablad"><span data-x="sdsCta"></span></a>
+        </div>
+        <div class="sdslist" data-sdslist></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCING CTA -->
+  <section class="section" id="om">
+    <div class="wrap wrap--narrow" style="text-align:center">
+      <div class="reveal">
+        <p class="eyebrow" style="justify-content:center" data-x="navAbout"></p>
+        <h2 class="h-xl" data-x="ctaTitle"></h2>
+        <p class="lead" style="margin:18px auto 0" data-x="ctaLead"></p>
+        <div class="hero__ctas" style="justify-content:center">
+          <a class="btn btn--brand" id="cta-call"><span data-x="ctaBtn"></span></a>
+          <button class="btn btn--outline" data-open-quote><span data-x="ctaBtn2"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var S = TApp.S, lang = getLang();
+
+  document.querySelectorAll('[data-x]').forEach(function (n) { n.textContent = t(n.dataset.x); });
+  document.getElementById('cta-call').href = 'tel:' + T.company.phoneHref;
+
+  /* proof numbers */
+  el('[data-proof]').innerHTML = [
+    [T.products.filter(function (p) { return p.stock === 'lager'; }).length, t('pStock')],
+    [(new Date().getFullYear() - T.company.founded), t('pYears')],
+    ['24', t('pDelivery')],
+    [T.products.filter(function (p) { return p.sds; }).length, t('pSds')]
+  ].map(function (r) { return '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('');
+
+  /* segment picker */
+  el('[data-segpick]').innerHTML = T.segments.map(function (s) {
+    return '<a href="bransje.html?b=' + s.id + '">' + ic(TApp.segIcon(s.id)) + '<span>' + esc(L(s)) + '</span></a>';
+  }).join('');
+
+  /* trust strip */
+  var trust = lang === 'en'
+    ? [['box','Stocked, not ordered in','Most products ship from our own warehouse in Ålgård.'],
+       ['file','Data sheet on every product','Current safety data sheets, downloadable without a phone call.'],
+       ['refresh','We source the rest','A large supplier network covers what we do not stock.'],
+       ['shield','Professional market only','We supply businesses, with the documentation your HSE routines require.']]
+    : [['box','Lagerført, ikke bestilt','De fleste produktene sendes fra vårt eget lager på Ålgård.'],
+       ['file','Datablad på hvert produkt','Oppdaterte sikkerhetsdatablad til nedlasting, uten å ringe.'],
+       ['refresh','Vi skaffer resten','Stort leverandørnettverk dekker det vi ikke lagerfører.'],
+       ['shield','Kun proffmarkedet','Vi leverer til bedrifter, med dokumentasjonen internkontrollen krever.']];
+  el('[data-trust]').innerHTML = trust.map(function (r) {
+    return '<div class="trust__i">' + ic(r[0]) + '<div><b>' + r[1] + '</b><span>' + r[2] + '</span></div></div>';
+  }).join('');
+
+  /* segment cards */
+  el('[data-segs]').innerHTML = T.segments.map(function (s, i) {
+    return '<a class="segcard reveal reveal-d' + (i % 3) + '" href="bransje.html?b=' + s.id + '">' +
+      '<span class="segcard__ico">' + ic(TApp.segIcon(s.id)) + '</span>' +
+      '<h3>' + esc(L(s)) + '</h3>' +
+      '<p>' + esc(lang === 'en' ? s.leadEn : s.leadNo) + '</p>' +
+      '<span class="segcard__foot"><span class="segcard__n">' + T.bySeg(s.id).length + ' ' + t('products') + '</span>' +
+      '<span class="segcard__go">' + ic('arrow') + '</span></span></a>';
+  }).join('');
+
+  /* most ordered */
+  var pop = T.products.filter(function (p) { return p.popular; }).slice(0, 8);
+  el('[data-pop]').innerHTML = pop.map(card).join('');
+
+  /* account / reorder */
+  var last = ['ecoforce-kraft','tias-klar-5l','naturell-handrens','handrens-ekstra'].map(T.byId).filter(Boolean);
+  var rows = last.map(function (p) {
+    var pk = p.packs[p.packs.length - 1], u = T.imgUrl(p);
+    return '<div class="orow"><div class="orow__img">' + (u ? '<img src="' + u + '" alt="">' : '') + '</div>' +
+      '<div><b>' + esc(p.name) + '</b><span>' + esc(pk.size + ' · ' + pk.sku) + '</span></div>' +
+      '<span class="orow__p">' + (S.user ? kr(pk.net) : t('askPrice')) + '</span>' +
+      '<button class="btn btn--outline btn--xs" data-add="' + p.id + '">' + ic('plus') + '</button></div>';
+  }).join('');
+
+  el('[data-acct]').innerHTML =
+    '<div class="acard">' +
+      '<div class="acard__h"><span class="acard__ico">' + ic('refresh') + '</span>' +
+        '<div><h3>' + t('reorderT') + '</h3><span>' + t('reorderP') + '</span></div></div>' +
+      rows +
+      '<button class="btn btn--brand btn--block btn--sm" style="margin-top:18px" data-reorder>' +
+        t('reorderCta') + ic('arrow') + '</button>' +
+    '</div>' +
+    '<div class="acard">' +
+      '<div class="acard__h"><span class="acard__ico">' + ic('user') + '</span>' +
+        '<div><h3>' + (S.user ? 'Nordsjø Renhold AS' : t('login')) + '</h3>' +
+        '<span>' + (lang === 'en' ? 'Customer account' : 'Kundekonto') + ' · 14023</span></div></div>' +
+      (S.user
+        ? '<div class="pdp__trust" style="border:0;padding:0;margin:0">' +
+            '<div>' + ic('tag') + '<span>' + (lang === 'en' ? 'Your contract prices are shown throughout the catalogue.' : 'Dine avtalte priser vises i hele katalogen.') + '</span></div>' +
+            '<div>' + ic('refresh') + '<span>' + (lang === 'en' ? 'Order history and one-click reorder for every delivery.' : 'Ordrehistorikk og gjenbestilling på én klikk for hver levering.') + '</span></div>' +
+            '<div>' + ic('file') + '<span>' + (lang === 'en' ? 'A data sheet binder covering every product on your site.' : 'Databladperm med alle produktene dere har på huset.') + '</span></div>' +
+            '<div>' + ic('clock') + '<span>' + (lang === 'en' ? 'Standing orders on a fixed interval.' : 'Faste leveranser på avtalt intervall.') + '</span></div>' +
+          '</div>'
+        : '<p class="muted" style="font-size:14.5px;line-height:1.6;margin:0 0 18px">' +
+          (lang === 'en'
+            ? 'Account customers see their contract prices, order history, one-click reorder and a data sheet binder for every product on their site.'
+            : 'Avtalekunder ser sine priser, ordrehistorikk, gjenbestilling på én klikk og databladperm for alle produktene de har på huset.') +
+          '</p><button class="btn btn--outline btn--block btn--sm" data-login-2>' + t('login') + '</button>') +
+    '</div>';
+
+  var rb = el('[data-reorder]');
+  rb && rb.addEventListener('click', function () {
+    last.forEach(function (p) { TApp.addToQuote(p.id, p.packs[p.packs.length - 1].sku, 1); });
+    setTimeout(TApp.openQuote, 400);
+  });
+  var l2 = el('[data-login-2]');
+  l2 && l2.addEventListener('click', function () { el('[data-login]').click(); });
+
+  /* sds list */
+  el('[data-sdslist]').innerHTML = T.products.filter(function (p) { return p.sds; }).slice(0, 5).map(function (p) {
+    return '<div class="sdsrow">' + ic('file') + '<b>' + esc(p.name) + '</b><span>SDS v4.2</span></div>';
+  }).join('');
+
+  TApp.reveal();
+})();
+</script>
+</body>
+</html>

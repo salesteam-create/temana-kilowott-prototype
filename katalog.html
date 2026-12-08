@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produktkatalog – Temana Industri</title>
+<meta name="description" content="Hele sortimentet fra Temana Industri. Filtrer på bransje, produktgruppe, emballasje, pH, miljømerke og faremerking.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/temana.css">
+</head>
+<body>
+<a class="skip" href="#main">Hopp til innhold</a>
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" data-crumbs aria-label="Brødsmuler"></nav>
+    <div style="max-width:70ch;margin-bottom:34px">
+      <h1 class="h-xl" data-title></h1>
+      <p class="lead" data-sub></p>
+    </div>
+
+    <div class="cat">
+      <aside class="filters" data-filters aria-label="Filtre">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <b style="font-size:15px" data-x="filters"></b>
+          <button class="lnk" data-clear style="font-size:13px" data-x-title="clearAll"></button>
+        </div>
+        <div data-fbox></div>
+      </aside>
+
+      <div>
+        <div class="catbar">
+          <span class="catbar__n" data-count></span>
+          <span class="catbar__right">
+            <label class="sr-only" for="sort">Sorter</label>
+            <select class="sel" id="sort" data-sort></select>
+          </span>
+        </div>
+        <div class="active-f" data-active></div>
+        <div class="pgrid pgrid--3" data-grid></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var lang = getLang();
+  var qs = new URLSearchParams(location.search);
+
+  /* ---------- filter model ---------- */
+  var F = {
+    b:   qs.getAll('b'),
+    g:   qs.get('g') ? [qs.get('g')] : qs.getAll('g'),
+    pack:[], ph: [], eco: [], hz: [], stock: [],
+    q:   qs.get('q') || '',
+    sort: qs.get('sort') || 'rel'
+  };
+
+  var PACKS = [
+    { id:'small', no:'Opptil 1 L',  en:'Up to 1 L',   test:function (l) { return l <= 1; } },
+    { id:'mid',   no:'3–10 L',      en:'3–10 L',      test:function (l) { return l > 1 && l <= 10; } },
+    { id:'drum',  no:'20–25 L',     en:'20–25 L',     test:function (l) { return l > 10 && l <= 30; } },
+    { id:'bulk',  no:'200 L og mer',en:'200 L and up',test:function (l) { return l > 30; } }
+  ];
+  var PH = [
+    { id:'acid',  no:'Sur (pH under 6)',     en:'Acidic (pH below 6)',   test:function (v) { return v != null && v < 6; } },
+    { id:'neut',  no:'Nøytral (pH 6–8)',     en:'Neutral (pH 6–8)',      test:function (v) { return v != null && v >= 6 && v <= 8; } },
+    { id:'alk',   no:'Alkalisk (pH over 8)', en:'Alkaline (pH above 8)', test:function (v) { return v != null && v > 8; } }
+  ];
+
+  function litres(size) {
+    var m = String(size).match(/([\d.,]+)\s*(ml|L|kg|stk)/i);
+    if (!m) return 1;
+    var n = parseFloat(m[1].replace(',', '.'));
+    var u = m[2].toLowerCase();
+    if (u === 'ml') return n / 1000;
+    return n;
+  }
+
+  function match(p) {
+    if (F.b.length && !F.b.some(function (b) { return p.segs.indexOf(b) > -1; })) return false;
+    if (F.g.length && F.g.indexOf(p.group) < 0) return false;
+    if (F.eco.length && (!p.eco || F.eco.indexOf(p.eco) < 0)) return false;
+    if (F.stock.length && F.stock.indexOf(p.stock) < 0) return false;
+    if (F.hz.length) {
+      if (F.hz.indexOf('none') > -1 && !p.hz.length) { /* ok */ }
+      else if (!F.hz.some(function (h) { return p.hz.indexOf(h) > -1; })) return false;
+    }
+    if (F.ph.length) {
+      var okPh = F.ph.some(function (id) {
+        var r = PH.find(function (x) { return x.id === id; }); return r && r.test(p.ph);
+      });
+      if (!okPh) return false;
+    }
+    if (F.pack.length) {
+      var okPk = p.packs.some(function (k) {
+        return F.pack.some(function (id) {
+          var r = PACKS.find(function (x) { return x.id === id; }); return r && r.test(litres(k.size));
+        });
+      });
+      if (!okPk) return false;
+    }
+    if (F.q) {
+      var q = F.q.toLowerCase();
+      var hay = (p.name + ' ' + L(p).desc + ' ' + L(p).uses.join(' ') + ' ' +
+        p.packs.map(function (k) { return k.sku; }).join(' ')).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  }
+
+  function results() {
+    var r = T.products.filter(match);
+    if (F.sort === 'az') r.sort(function (a, b) { return a.name.localeCompare(b.name, 'nb'); });
+    else if (F.sort === 'za') r.sort(function (a, b) { return b.name.localeCompare(a.name, 'nb'); });
+    else if (F.sort === 'price') r.sort(function (a, b) { return T.from(a) - T.from(b); });
+    else r.sort(function (a, b) { return (b.popular ? 1 : 0) - (a.popular ? 1 : 0); });
+    return r;
+  }
+
+  /* count products that would match if this one option were added */
+  function countWith(key, val) {
+    var save = F[key].slice();
+    if (F[key].indexOf(val) < 0) F[key] = F[key].concat([val]);
+    var n = T.products.filter(match).length;
+    F[key] = save;
+    return n;
+  }
+
+  function opt(key, val, label) {
+    var on = F[key].indexOf(val) > -1;
+    var n = on ? T.products.filter(match).length : countWith(key, val);
+    return '<label class="fopt"><input type="checkbox" data-f="' + key + '" value="' + val + '"' +
+      (on ? ' checked' : '') + '><span class="fbox">' + ic('check') + '</span>' +
+      '<span>' + esc(label) + '</span><span class="fopt__n">' + n + '</span></label>';
+  }
+
+  function group(title, body, closed) {
+    return '<div class="fgroup"' + (closed ? ' data-closed' : '') + '>' +
+      '<button class="fgroup__h" data-fg>' + esc(title) + ic('chevD') + '</button>' +
+      '<div class="fgroup__body">' + body + '</div></div>';
+  }
+
+  function paintFilters() {
+    el('[data-fbox]').innerHTML =
+      group(t('segment'), T.segments.map(function (s) { return opt('b', s.id, L(s)); }).join('')) +
+      group(t('group'), T.groups.map(function (g) { return opt('g', g.id, L(g)); }).join('')) +
+      group(t('packsize'), PACKS.map(function (k) { return opt('pack', k.id, lang === 'en' ? k.en : k.no); }).join('')) +
+      group(t('phRange'), PH.map(function (k) { return opt('ph', k.id, lang === 'en' ? k.en : k.no); }).join('')) +
+      group(t('ecolabel'), opt('eco', 'svane', L(T.labels.svane)) + opt('eco', 'blomst', L(T.labels.blomst)), true) +
+      group(t('hazard'),
+        Object.keys(T.hazards).map(function (h) { return opt('hz', h, h + ' · ' + L(T.hazards[h])); }).join('') +
+        opt('hz', 'none', lang === 'en' ? 'No hazard labelling' : 'Uten faremerking'), true) +
+      group(t('availability'),
+        opt('stock', 'lager', t('inStock')) + opt('stock', 'bestilling', t('onOrder')));
+
+    els('[data-f]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var k = cb.dataset.f, v = cb.value;
+        if (cb.checked) { if (F[k].indexOf(v) < 0) F[k].push(v); }
+        else F[k] = F[k].filter(function (x) { return x !== v; });
+        paint();
+      });
+    });
+    els('[data-fg]').forEach(function (b) {
+      b.addEventListener('click', function () { b.closest('.fgroup').toggleAttribute('data-closed'); });
+    });
+  }
+
+  function paintActive() {
+    var tags = [];
+    F.b.forEach(function (v) { tags.push(['b', v, L(T.seg(v))]); });
+    F.g.forEach(function (v) { tags.push(['g', v, L(T.group(v))]); });
+    F.pack.forEach(function (v) { var r = PACKS.find(function (x) { return x.id === v; }); tags.push(['pack', v, lang === 'en' ? r.en : r.no]); });
+    F.ph.forEach(function (v) { var r = PH.find(function (x) { return x.id === v; }); tags.push(['ph', v, lang === 'en' ? r.en : r.no]); });
+    F.eco.forEach(function (v) { tags.push(['eco', v, L(T.labels[v])]); });
+    F.hz.forEach(function (v) { tags.push(['hz', v, v === 'none' ? (lang === 'en' ? 'No hazard labelling' : 'Uten faremerking') : v]); });
+    F.stock.forEach(function (v) { tags.push(['stock', v, v === 'lager' ? t('inStock') : t('onOrder')]); });
+    if (F.q) tags.push(['q', F.q, '"' + F.q + '"']);
+
+    el('[data-active]').innerHTML = tags.map(function (r) {
+      return '<span class="ftag">' + esc(r[2]) +
+        '<button data-rm="' + r[0] + '|' + esc(r[1]) + '" aria-label="' + t('remove') + '">' + ic('x') + '</button></span>';
+    }).join('');
+
+    els('[data-rm]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var parts = b.dataset.rm.split('|'), k = parts[0], v = parts[1];
+        if (k === 'q') F.q = ''; else F[k] = F[k].filter(function (x) { return x !== v; });
+        paint();
+      });
+    });
+  }
+
+  function paint() {
+    var r = results();
+    el('[data-grid]').innerHTML = r.length
+      ? r.map(card).join('')
+      : '<div class="empty" style="grid-column:1/-1">' + ic('search') +
+        '<b style="display:block;font-size:17px;margin-bottom:7px">' + t('noneFound') + '</b>' +
+        '<p class="muted" style="margin:0 0 20px">' + t('noneFoundP') + '</p>' +
+        '<button class="btn btn--outline btn--sm" data-clear-2>' + t('clearAll') + '</button></div>';
+    el('[data-count]').innerHTML = '<b>' + r.length + '</b> ' + (r.length === 1 ? t('product') : t('products'));
+    paintFilters(); paintActive();
+    var c2 = el('[data-clear-2]');
+    c2 && c2.addEventListener('click', clearAll);
+    sync();
+  }
+
+  function clearAll() {
+    F.b = []; F.g = []; F.pack = []; F.ph = []; F.eco = []; F.hz = []; F.stock = []; F.q = '';
+    paint();
+  }
+
+  function sync() {
+    var u = new URLSearchParams();
+    F.b.forEach(function (v) { u.append('b', v); });
+    F.g.forEach(function (v) { u.append('g', v); });
+    if (F.q) u.set('q', F.q);
+    if (F.sort !== 'rel') u.set('sort', F.sort);
+    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+
+    var title, sub;
+    if (F.q) {
+      title = (lang === 'en' ? 'Search: ' : 'Søk: ') + '"' + F.q + '"';
+      sub = lang === 'en' ? 'Results across the whole range.' : 'Treff i hele sortimentet.';
+    } else if (F.g.length === 1 && !F.b.length) {
+      var g = T.group(F.g[0]);
+      title = L(g);
+      sub = lang === 'en' ? 'Every product in this group, with pack sizes, dosage and data sheets.'
+                          : 'Alle produkter i gruppen, med emballasje, dosering og datablad.';
+    } else if (F.b.length === 1 && !F.g.length) {
+      var s = T.seg(F.b[0]);
+      title = L(s);
+      sub = lang === 'en' ? s.leadEn : s.leadNo;
+    } else {
+      title = lang === 'en' ? 'Product catalogue' : 'Produktkatalog';
+      sub = lang === 'en'
+        ? 'The full Temana range. Filter by industry, product group, pack size, pH, ecolabel and hazard class.'
+        : 'Hele sortimentet til Temana. Filtrer på bransje, produktgruppe, emballasje, pH, miljømerke og faremerking.';
+    }
+    el('[data-title]').textContent = title;
+    el('[data-sub]').textContent = sub;
+    document.title = title + ' – Temana Industri';
+
+    el('[data-crumbs]').innerHTML =
+      '<a href="index.html">' + (lang === 'en' ? 'Home' : 'Hjem') + '</a><span class="sep">/</span>' +
+      '<a href="katalog.html">' + (lang === 'en' ? 'Catalogue' : 'Katalog') + '</a>' +
+      (title !== (lang === 'en' ? 'Product catalogue' : 'Produktkatalog')
+        ? '<span class="sep">/</span><span>' + esc(title) + '</span>' : '');
+  }
+
+  /* sort control */
+  el('[data-sort]').innerHTML = [['rel', t('sortRel')], ['az', t('sortAz')], ['za', t('sortZa')], ['price', t('sortPrice')]]
+    .map(function (r) { return '<option value="' + r[0] + '"' + (F.sort === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('');
+  el('[data-sort]').addEventListener('change', function (e) { F.sort = e.target.value; paint(); });
+
+  document.querySelectorAll('[data-x]').forEach(function (n) { n.textContent = t(n.dataset.x); });
+  document.querySelectorAll('[data-x-title]').forEach(function (n) { n.textContent = t(n.dataset.xTitle); });
+  el('[data-clear]').addEventListener('click', clearAll);
+
+  paint();
+})();
+</script>
+</body>
+</html>

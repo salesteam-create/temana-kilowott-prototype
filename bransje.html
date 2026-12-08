@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bransje – Temana Industri</title>
+<meta name="description" content="Sortiment, dosering og dokumentasjon tilpasset din bransje. Temana Industri leverer kjemikalier og renholdsprodukter til proffmarkedet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/temana.css">
+</head>
+<body>
+<a class="skip" href="#main">Hopp til innhold</a>
+<div id="site-header"></div>
+
+<main id="main">
+
+  <section class="bhero">
+    <div class="wrap"><div class="bhero__in">
+      <div>
+        <p class="eyebrow" data-eyebrow></p>
+        <h1 class="h-xl" data-h1></h1>
+        <p class="bhero__lead" data-lead></p>
+        <div class="hero__ctas">
+          <a class="btn btn--accent" data-cta-cat></a>
+          <button class="btn btn--ghost-light" data-open-quote><span data-x="ctaBtn2"></span></button>
+        </div>
+      </div>
+      <div class="bhero__stats" data-stats></div>
+    </div></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-x="tasksT"></p>
+        <h2 class="h-lg" data-tasks-h></h2>
+        <p data-x="tasksP"></p>
+      </div>
+      <div class="tasks" data-tasks></div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="sec-head sec-head--row reveal">
+        <div>
+          <p class="eyebrow" data-x="navCat"></p>
+          <h2 class="h-lg" data-grid-h></h2>
+        </div>
+        <a class="btn btn--outline btn--sm" data-cta-all></a>
+      </div>
+      <div class="pgrid reveal" data-grid></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="sdsbox reveal">
+        <div>
+          <p class="eyebrow" data-x="navSds"></p>
+          <h2 class="h-lg" data-x="sdsTitle"></h2>
+          <p data-x="sdsLead"></p>
+          <a class="btn btn--accent" href="katalog.html#datablad"><span data-x="sdsCta"></span></a>
+        </div>
+        <div class="sdslist" data-sdslist></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-x="bransjeAll"></p>
+        <h2 class="h-lg" data-x="segTitle"></h2>
+      </div>
+      <div class="segs" data-othersegs></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var lang = getLang();
+  var id = new URLSearchParams(location.search).get('b') || 'naeringsmiddel';
+  var s = T.seg(id) || T.segments[0];
+  var prods = T.bySeg(s.id);
+  var name = L(s);
+
+  document.querySelectorAll('[data-x]').forEach(function (n) { n.textContent = t(n.dataset.x); });
+
+  document.title = name + ' – Temana Industri';
+  el('[data-eyebrow]').textContent = lang === 'en' ? 'Industry' : 'Bransje';
+  el('[data-h1]').textContent = name;
+  el('[data-lead]').textContent = lang === 'en' ? s.leadEn : s.leadNo;
+  el('[data-tasks-h]').textContent = (lang === 'en' ? 'What are you cleaning?' : 'Hva skal du rengjøre?');
+  el('[data-grid-h]').textContent = (lang === 'en' ? 'Range for ' : 'Sortiment for ') + name.toLowerCase();
+
+  var catCta = el('[data-cta-cat]');
+  catCta.href = 'katalog.html?b=' + s.id;
+  catCta.innerHTML = (lang === 'en' ? 'See all ' : 'Se alle ') + prods.length + ' ' + t('products') + ic('arrow');
+  var allCta = el('[data-cta-all]');
+  allCta.href = 'katalog.html?b=' + s.id;
+  allCta.innerHTML = t('seeAll') + ic('arrow');
+
+  /* stats */
+  var inStock = prods.filter(function (p) { return p.stock === 'lager'; }).length;
+  var eco = prods.filter(function (p) { return p.eco; }).length;
+  var stats = lang === 'en'
+    ? [['box', prods.length + ' products', 'Selected for this industry'],
+       ['clock', inStock + ' in stock', 'Shipped from Ålgård at short notice'],
+       ['file', prods.filter(function (p) { return p.sds; }).length + ' data sheets', 'Download without calling us'],
+       ['leaf', eco + ' ecolabelled', 'For tenders with environmental requirements']]
+    : [['box', prods.length + ' produkter', 'Valgt ut for denne bransjen'],
+       ['clock', inStock + ' på lager', 'Sendes fra Ålgård på kort varsel'],
+       ['file', prods.filter(function (p) { return p.sds; }).length + ' datablad', 'Lastes ned uten å ringe oss'],
+       ['leaf', eco + ' miljømerket', 'For anbud med miljøkrav']];
+  el('[data-stats]').innerHTML = stats.map(function (r) {
+    return '<div class="bstat">' + ic(r[0]) + '<div><b>' + r[1] + '</b><span>' + r[2] + '</span></div></div>';
+  }).join('');
+
+  /* common jobs, grouped by product group within the segment */
+  var TASKS = {
+    storkjokken: [
+      ['Oppvask og bestikk','Dishwashing and cutlery','Maskinoppvask, bløtlegging og glansmiddel for kjøkken i full drift.','Machine dishwashing, soaking and rinse aid for kitchens in full service.',['allsafe-maskinoppvask','pp60-power','d-stain']],
+      ['Fett og brent belegg','Grease and burnt residue','Ovn, grill, frityr og avtrekk der fettet har satt seg.','Ovens, grills, fryers and extraction where grease has set.',['ovencleaner','ecoforce-kraft','caterclean-50']],
+      ['Sanitær og overflater','Sanitary and surfaces','Daglig renhold, WC, fliser og desinfeksjon av kontaktflater.','Daily cleaning, toilets, tiles and disinfection of contact surfaces.',['freshaloo','klorrent','tias-desinfeksjon-1l']]
+    ],
+    naeringsmiddel: [
+      ['Skumvask av produksjon','Foam cleaning production','Vegger, gulv og utstyr med skuminjektor etter endt skift.','Walls, floors and equipment with a foam injector at end of shift.',['a-skum-klor','kraftvask','pk5-grovrengjoring']],
+      ['CIP og tankvask','CIP and tank cleaning','Lukket sirkulasjonsvask av tanker og rørsystemer.','Closed circulation cleaning of tanks and pipelines.',['tank-sirkulasjonsvask','syre-landbruk','natriumhypokloritt']],
+      ['Desinfeksjon og kontroll','Disinfection and control','Desinfeksjon av rengjorte flater, med dokumentasjon til HACCP.','Disinfection of cleaned surfaces, documented for HACCP.',['desinfekt-harde','peroxytabs','bakcid']]
+    ],
+    transport: [
+      ['Forvask og hovedvask','Pre-wash and main wash','Trafikkfilm, veisalt og organisk smuss før hovedvask.','Traffic film, road salt and organic soil before the main wash.',['forvask-spesial','allrent','kraftvask']],
+      ['Avfetting av understell','Undercarriage degreasing','Olje, asfalt og tjære på chassis, motor og understell.','Oil, asphalt and tar on chassis, engine and undercarriage.',['kaldavfetting','dl-44','citrusavfetter']],
+      ['Spylervæske og forbruk','Screen wash and consumables','Fast påfyll til verksted og flåte, fra 1 liter til IBC.','Regular supply for workshops and fleets, from 1 litre to IBC.',['tias-klar-5l','tias-konsentrat-5l','vindusspylervaeske-bulk']]
+    ],
+    landbruk: [
+      ['Melkerom og tank','Milking parlour and tank','Alkalisk og sur vask i veksling for melkestein og fett.','Alternating alkaline and acid cleaning for milkstone and fat.',['tank-sirkulasjonsvask','syre-landbruk','kraftvask']],
+      ['Desinfeksjon i fjøs','Barn disinfection','Desinfeksjon av utstyr, binger og overflater.','Disinfection of equipment, pens and surfaces.',['bakcid','peroxytabs','klorrent']],
+      ['Maskiner og redskap','Machinery and tools','Avfetting, rustbeskyttelse og smøring av utstyr.','Degreasing, corrosion protection and lubrication of equipment.',['fuktfordriver-222','els-33','chain-lube-pro']]
+    ],
+    marine: [
+      ['Dekk og overbygg','Decks and superstructure','Allvask som takler salt, sot og olje under maritime forhold.','All-purpose wash that handles salt, soot and oil in maritime conditions.',['allvask-offshore','marine-cleaner','kraftvask']],
+      ['Mugg og jordslag','Mould and mildew','Kalesjer, puter og fuger som har stått fuktig.','Canopies, cushions and grout left damp.',['jordslagsmiddel-1l','jordslagsmiddel-5l','kalesjeimpregnering']],
+      ['Korrosjon og vedlikehold','Corrosion and maintenance','Fuktfordriver, rustbeskyttelse og elektrorens om bord.','Water displacers, corrosion protection and electrical cleaner on board.',['fuktfordriver-222','els-33','el-k80']]
+    ],
+    industri: [
+      ['Gulv og grovrengjøring','Floors and heavy cleaning','Industrigulv, verksted og produksjonslokaler med tung tilsmussing.','Industrial floors, workshops and production areas with heavy soiling.',['ecoforce-kraft','pk5-grovrengjoring','mp9-sterkvask']],
+      ['Maskinering og sveis','Machining and welding','Skjæreolje, sveisespray, slippmiddel og metallrens.','Cutting oil, welding spray, release agent and metal cleaner.',['kc-32','emc-02','ma-4000']],
+      ['Vedlikehold og smøring','Maintenance and lubrication','Fuktfordriver, kjedesmøring, monteringspasta og rustbeskyttelse.','Water displacers, chain lube, assembly paste and corrosion protection.',['fuktfordriver-222','chain-lube-pro','copper-alu']]
+    ],
+    renhold: [
+      ['Daglig renhold','Daily cleaning','Allrent, gulv og overflater, med Svanemerkede alternativer.','All-purpose, floors and surfaces, with Nordic Swan options.',['blue-star-ocean','savona','purina-rtu']],
+      ['Maskinelt gulvrenhold','Machine floor cleaning','Lavtskummende midler for kombimaskin og polishvedlikehold.','Low-foaming products for scrubber dryers and polish maintenance.',['lavtskummende-grovrent','prempol-x','gronnsape']],
+      ['Sanitær og tepper','Sanitary and carpets','WC, fliser, flekkfjerning og ekstraksjonsrens.','Toilets, tiles, spot removal and extraction cleaning.',['freshaloo','klorrent','alkalisk-wash-blue']]
+    ],
+    helse: [
+      ['Håndhygiene','Hand hygiene','Mild såpe, desinfeksjon og berøringsfrie dispensere.','Mild soap, disinfection and touch-free dispensers.',['naturell-handrens','tias-desinfeksjon-1l','dispenser-1000ml']],
+      ['Overflatedesinfeksjon','Surface disinfection','Desinfeksjon av kontaktflater og utstyr etter rengjøring.','Disinfection of contact surfaces and equipment after cleaning.',['desinfekt-harde','tias-desinfeksjon-5l','klorrent']],
+      ['Daglig renhold','Daily cleaning','Skånsomme midler for rom i daglig bruk.','Gentle products for rooms in daily use.',['savona','blue-star-ocean','speil-vindusvask']]
+    ],
+    bygg: [
+      ['Byggvask og overlevering','Builders clean and handover','Grovvask, sementslør og vindusvask før overlevering.','Heavy cleaning, cement film and windows before handover.',['ecoforce-kraft','saltsyre','speil-vindusvask']],
+      ['Fasade og graffiti','Facade and graffiti','Jordslag, misfarging og overflatebehandling utvendig.','Mildew, discolouration and exterior surface treatment.',['jordslagsmiddel-5l','master-aluzink','klorrent']],
+      ['Håndrens på plassen','Hand cleaning on site','Kraftig håndrens, servietter og hudpleie for byggeplass.','Heavy-duty hand cleaner, wipes and skin care for site.',['handrens-ekstra','industri-vatservietter','camferin']]
+    ]
+  };
+
+  var list = TASKS[s.id] || [];
+  el('[data-tasks]').innerHTML = list.map(function (r, i) {
+    var items = r[4].map(T.byId).filter(Boolean);
+    return '<div class="task reveal reveal-d' + i + '">' +
+      '<span class="task__n">0' + (i + 1) + '</span>' +
+      '<h3>' + esc(lang === 'en' ? r[1] : r[0]) + '</h3>' +
+      '<p>' + esc(lang === 'en' ? r[3] : r[2]) + '</p>' +
+      '<div class="task__list">' + items.map(function (p) {
+        return '<a href="produkt.html?id=' + p.id + '">' + ic('chevR') + esc(p.name) + '</a>';
+      }).join('') + '</div></div>';
+  }).join('');
+
+  /* product grid */
+  el('[data-grid]').innerHTML = prods.slice(0, 8).map(card).join('');
+
+  /* sds */
+  el('[data-sdslist]').innerHTML = prods.filter(function (p) { return p.sds; }).slice(0, 5).map(function (p) {
+    return '<div class="sdsrow">' + ic('file') + '<b>' + esc(p.name) + '</b><span>SDS v4.2</span></div>';
+  }).join('');
+
+  /* other segments */
+  el('[data-othersegs]').innerHTML = T.segments.filter(function (x) { return x.id !== s.id; }).slice(0, 6)
+    .map(function (x, i) {
+      return '<a class="segcard reveal reveal-d' + (i % 3) + '" href="bransje.html?b=' + x.id + '">' +
+        '<span class="segcard__ico">' + ic(TApp.segIcon(x.id)) + '</span>' +
+        '<h3>' + esc(L(x)) + '</h3>' +
+        '<p>' + esc(lang === 'en' ? x.leadEn : x.leadNo) + '</p>' +
+        '<span class="segcard__foot"><span class="segcard__n">' + T.bySeg(x.id).length + ' ' + t('products') + '</span>' +
+        '<span class="segcard__go">' + ic('arrow') + '</span></span></a>';
+    }).join('');
+
+  TApp.reveal();
+})();
+</script>
+</body>
+</html>
