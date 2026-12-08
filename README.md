@@ -126,7 +126,7 @@ product data has to come from Temana.
 - `assets/js/data.js` — 74 products across 9 industry segments and 7 product groups.
 - `assets/js/app.js` — i18n, header and footer, search, quote drawer, product card.
 - `assets/css/temana.css` — design tokens and components. Instrument Sans with
-  IBM Plex Mono for article numbers and figures.
+  JetBrains Mono for article numbers and figures.
 - `assets/img/brand/` — the Temana logo, background removed, in a dark and a white
   version. Brand colours are sampled from it: `#0068B3` blue and `#00BCE4` cyan.
 - `assets/img/products/` — 45 product photographs downloaded from temana.no and
