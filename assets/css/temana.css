@@ -963,12 +963,12 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .bhero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 .bhero__bg::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(100deg, rgba(10,14,18,.88) 0%, rgba(10,14,18,.70) 38%, rgba(10,14,18,.16) 68%, rgba(10,14,18,0) 88%);
+  background: linear-gradient(100deg, rgba(10,14,18,.92) 0%, rgba(10,14,18,.84) 40%, rgba(10,14,18,.76) 62%, rgba(10,14,18,.72) 100%);
 }
 .bhero::after { background: none; }
-.bhero__lead { color: rgba(255,255,255,.76); }
-.bstat .ic { color: rgba(255,255,255,.55); }
-.bstat span { color: rgba(255,255,255,.6); }
+.bhero__lead { color: rgba(255,255,255,.84); }
+.bstat .ic { color: rgba(255,255,255,.7); }
+.bstat span { color: rgba(255,255,255,.84); }
 
 .bhero__crumb { position: relative; z-index: 2; }
 

@@ -694,13 +694,27 @@ function wire() {
 
 /* ---------------- Reveal ---------------- */
 function reveal() {
-  const items = els('.reveal');
+  const items = els('.reveal:not(.in)');
   if (!items.length) return;
-  if (!('IntersectionObserver' in window)) { items.forEach(function (i) { i.classList.add('in'); }); return; }
+
+  // Anything already on screen is shown at once. Waiting for an intersection
+  // callback left whole sections blank on first paint when images settled the
+  // layout after the observer was attached.
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const showNow = function (n) { n.classList.add('in'); };
+  if (reduce || !('IntersectionObserver' in window)) { items.forEach(showNow); return; }
+
+  const vh = window.innerHeight || 800;
+  const rest = [];
+  items.forEach(function (n) {
+    if (n.getBoundingClientRect().top < vh) showNow(n); else rest.push(n);
+  });
+  if (!rest.length) return;
+
   const io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  items.forEach(function (i) { io.observe(i); });
+    entries.forEach(function (en) { if (en.isIntersecting) { showNow(en.target); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
+  rest.forEach(function (n) { io.observe(n); });
 }
 window.reveal = reveal;
 
@@ -724,6 +738,7 @@ function boot() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
+window.addEventListener('load', function () { reveal(); });
 
 function rail(root) {
   root = root || document;
