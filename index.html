@@ -7,7 +7,7 @@
 <title>Temana Industri – Kjemikalier og renholdsprodukter til proffmarkedet</title>
 <meta name="description" content="Temana Industri AS leverer kjemikalier og renholdsprodukter til proffmarkedet i hele Norge. Lagerførte produkter, sikkerhetsdatablad og pris samme dag.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/temana.css">
 </head>
 <body>
@@ -17,29 +17,33 @@
 <main id="main">
 
   <!-- HERO -->
-  <section class="hero hero--photo">
-    <div class="hero__bg"><img src="assets/img/photo/hero-warehouse.jpg" alt="" width="1024" height="683" fetchpriority="high"></div>
+  <section class="hero">
     <div class="wrap"><div class="hero__grid">
-      <div>
-        <p class="eyebrow" data-x="heroEyebrow"></p>
+      <div class="hero__copy">
         <h1 class="h-xxl" data-x="heroTitle"></h1>
         <p class="hero__sub" data-x="heroSub"></p>
         <div class="hero__ctas">
-          <a class="btn btn--accent" href="katalog.html"><span data-x="heroCta1"></span></a>
-          <button class="btn btn--ghost-light" data-open-quote><span data-x="heroCta2"></span></button>
+          <a class="btn btn--ink" href="katalog.html"><span data-x="heroCta1"></span></a>
+          <button class="btn btn--outline" data-open-quote><span data-x="heroCta2"></span></button>
         </div>
         <div class="hero__proof" data-proof></div>
       </div>
-      <div class="hero__card">
-        <h2 data-x="heroCardT"></h2>
-        <p data-x="heroCardP"></p>
-        <div class="segpick" data-segpick></div>
-      </div>
+      <figure class="hero__fig">
+        <img src="assets/img/photo/hero-warehouse.jpg" alt="" width="1024" height="683" fetchpriority="high">
+      </figure>
     </div></div>
   </section>
 
-  <!-- TAGLINE -->
-  <div class="tagline" aria-hidden="true"><div class="tagline__in" data-tagline></div></div>
+  <!-- INDUSTRY INDEX -->
+  <section class="idx">
+    <div class="wrap">
+      <div class="idx__head">
+        <h2 class="idx__t" data-x="heroCardT"></h2>
+        <p class="idx__p" data-x="heroCardP"></p>
+      </div>
+      <nav class="idx__grid" data-segpick aria-label="Bransjer"></nav>
+    </div>
+  </section>
 
   <!-- TRUST -->
   <section class="trust"><div class="wrap"><div class="trust__grid" data-trust></div></div></section>
@@ -108,7 +112,7 @@
           <p class="eyebrow" data-x="navSds"></p>
           <h2 class="h-xl" data-x="sdsTitle"></h2>
           <p data-x="sdsLead"></p>
-          <a class="btn btn--accent" href="katalog.html#datablad"><span data-x="sdsCta"></span></a>
+          <a class="btn btn--light" href="katalog.html#datablad"><span data-x="sdsCta"></span></a>
         </div>
         <div class="sdslist" data-sdslist></div>
       </div>
@@ -117,14 +121,18 @@
 
   <!-- SOURCING CTA -->
   <section class="section" id="om">
-    <div class="wrap wrap--narrow" style="text-align:center">
-      <div class="reveal">
-        <p class="eyebrow" style="justify-content:center" data-x="navAbout"></p>
-        <h2 class="h-xl" data-x="ctaTitle"></h2>
-        <p class="lead" style="margin:18px auto 0" data-x="ctaLead"></p>
-        <div class="hero__ctas" style="justify-content:center">
-          <a class="btn btn--brand" id="cta-call"><span data-x="ctaBtn"></span></a>
-          <button class="btn btn--outline" data-open-quote><span data-x="ctaBtn2"></span></button>
+    <div class="wrap">
+      <div class="closer reveal">
+        <div>
+          <p class="eyebrow" data-x="navAbout"></p>
+          <h2 class="h-xl" data-x="ctaTitle"></h2>
+        </div>
+        <div>
+          <p class="lead" data-x="ctaLead"></p>
+          <div class="hero__ctas">
+            <a class="btn btn--ink" id="cta-call"><span data-x="ctaBtn"></span></a>
+            <button class="btn btn--outline" data-open-quote><span data-x="ctaBtn2"></span></button>
+          </div>
         </div>
       </div>
     </div>
@@ -151,9 +159,13 @@
     [T.products.filter(function (p) { return p.sds; }).length, t('pSds')]
   ].map(function (r) { return '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('');
 
-  /* segment picker */
-  el('[data-segpick]').innerHTML = T.segments.map(function (s) {
-    return '<a href="bransje.html?b=' + s.id + '">' + ic(TApp.segIcon(s.id)) + '<span>' + esc(L(s)) + '</span></a>';
+  /* industry index */
+  el('[data-segpick]').innerHTML = T.segments.map(function (s, i) {
+    return '<a class="idx__a" href="bransje.html?b=' + s.id + '">' +
+      '<span class="idx__n">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<span class="idx__nm">' + esc(L(s)) + '</span>' +
+      '<span class="idx__c">' + T.bySeg(s.id).length + '</span>' +
+      ic('arrow', 'idx__go') + '</a>';
   }).join('');
 
   /* trust strip */
@@ -170,22 +182,14 @@
     return '<div class="trust__i">' + ic(r[0]) + '<div><b>' + r[1] + '</b><span>' + r[2] + '</span></div></div>';
   }).join('');
 
-  /* tagline marquee */
-  var tags = lang === 'en'
-    ? ['Your chemical supplier', 'Stocked in Ålgård', 'Safety data sheet on every product', 'Delivery across Norway', 'Professional market only']
-    : ['Din kjemikalieleverandør', 'Lagerført på Ålgård', 'Datablad på hvert produkt', 'Leveranse i hele Norge', 'Kun proffmarkedet'];
-  el('[data-tagline]').innerHTML = tags.concat(tags).map(function (x) {
-    return '<span>' + esc(x) + '</span>'; }).join('');
-
   /* segment cards */
   el('[data-segs]').innerHTML = T.segments.map(function (s, i) {
     var media = s.photo
       ? '<img src="' + s.photo + '" alt="" loading="lazy" width="960" height="720">'
       : '';
     return '<a class="segcard segcard--photo reveal reveal-d' + (i % 3) + '" href="bransje.html?b=' + s.id + '">' +
-      '<span class="segcard__media">' + media +
-        '<span class="segcard__badge">' + ic(TApp.segIcon(s.id)) + '</span>' +
-        '<h3>' + esc(L(s)) + '</h3></span>' +
+      '<span class="segcard__media">' + media + '</span>' +
+      '<h3>' + esc(L(s)) + '</h3>' +
       '<span class="segcard__body">' +
         '<p>' + esc(lang === 'en' ? s.leadEn : s.leadNo) + '</p>' +
         '<span class="segcard__foot"><span class="segcard__n">' + T.bySeg(s.id).length + ' ' + t('products') + '</span>' +
@@ -229,8 +233,8 @@
         }).join('') +
       '</ul>' +
       (S.user
-        ? '<button class="btn btn--brand" data-reorder>' + t('reorderCta') + ic('arrow') + '</button>'
-        : '<button class="btn btn--brand" data-login-2>' + t('login') + ic('arrow') + '</button>') +
+        ? '<button class="btn btn--ink" data-reorder>' + t('reorderCta') + ic('arrow') + '</button>'
+        : '<button class="btn btn--ink" data-login-2>' + t('login') + ic('arrow') + '</button>') +
     '</div>' +
     '<div class="acct__panel' + (S.user ? '' : ' is-locked') + '">' +
       '<div class="acct__ph">' +

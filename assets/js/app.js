@@ -125,7 +125,7 @@ const STR = {
     askPrice:'Be om pris', priceOnReq:'Pris på forespørsel', yourPrice:'Din pris', listPrice:'Veil. pris', from:'Fra', exVat:'eks. mva',
     inStock:'På lager', onOrder:'Skaffes', sds:'Sikkerhetsdatablad', tds:'Produktdatablad',
     qEmpty:'Forespørselen er tom', qEmptyP:'Legg til produktene du trenger, så sender vi pris og leveringstid samme dag.',
-    qBrowse:'Se produkter', qSend:'Send forespørsel', qItems:'produkter', qLines:'varelinjer', qSub:'Sum',
+    qBrowse:'Se produkter', qSend:'Send forespørsel', qItems:'produkter', qLines:'varelinjer', qLine1:'varelinje', qSub:'Sum',
     qNote:'Du får pris og leveringstid på e-post, normalt innen én arbeidsdag.',
     qLoginNote:'Logg inn for å se dine avtalte priser og sende bestilling direkte.',
     remove:'Fjern', products:'produkter', product:'produkt', filters:'Filtre', clearAll:'Nullstill',
@@ -189,7 +189,7 @@ const STR = {
     askPrice:'Request price', priceOnReq:'Price on request', yourPrice:'Your price', listPrice:'List price', from:'From', exVat:'ex. VAT',
     inStock:'In stock', onOrder:'On order', sds:'Safety data sheet', tds:'Technical data sheet',
     qEmpty:'Your quote request is empty', qEmptyP:'Add the products you need and we will send price and lead time the same day.',
-    qBrowse:'Browse products', qSend:'Send request', qItems:'products', qLines:'line items', qSub:'Subtotal',
+    qBrowse:'Browse products', qSend:'Send request', qItems:'products', qLines:'line items', qLine1:'line item', qSub:'Subtotal',
     qNote:'You will receive price and lead time by email, normally within one working day.',
     qLoginNote:'Log in to see your contract prices and place an order directly.',
     remove:'Remove', products:'products', product:'product', filters:'Filters', clearAll:'Clear all',
@@ -383,7 +383,7 @@ function header() {
         '<button class="iconbtn" data-login title="' + (S.user ? t('myAccount') : t('login')) + '">' + ic('user') + '</button>' +
         '<button class="iconbtn" data-open-quote title="' + t('quote') + '">' + ic('quote') +
           '<span class="iconbtn__n" data-qn hidden>0</span></button>' +
-        '<a class="btn btn--accent btn--sm hdr__tel" href="tel:' + T.company.phoneHref + '" aria-label="' + t('utilPhone') + '">' +
+        '<a class="btn btn--sm hdr__tel" href="tel:' + T.company.phoneHref + '" aria-label="' + t('utilPhone') + '">' +
           ic('phone') + '<span>' + T.company.phone + '</span></a>' +
         '<button class="iconbtn burger" data-burger aria-label="Meny">' + ic('burger') + '</button>' +
       '</div>' +
@@ -571,7 +571,7 @@ function paintQuote() {
   if (!items.length) {
     body.innerHTML = '<div class="qempty">' + ic('quote') +
       '<b>' + t('qEmpty') + '</b><p>' + t('qEmptyP') + '</p>' +
-      '<a class="btn btn--brand btn--sm" href="katalog.html">' + t('qBrowse') + ic('arrow') + '</a></div>';
+      '<a class="btn btn--ink btn--sm" href="katalog.html">' + t('qBrowse') + ic('arrow') + '</a></div>';
     foot.hidden = true; paintQuoteCount(); return;
   }
   body.innerHTML =
@@ -604,7 +604,7 @@ function paintQuote() {
     (S.user
       ? '<div class="qsum"><span>' + t('qSub') + ' (' + t('exVat') + ')</span><span class="mono">' + kr(tot) + '</span></div>' +
         '<div class="qsum qsum--tot"><span>' + t('qSub') + '</span><b>' + kr(tot) + '</b></div>'
-      : '<div class="qsum"><span>' + items.length + ' ' + t('qLines') + '</span><span>' + t('askPrice') + '</span></div>') +
+      : '<div class="qsum"><span>' + items.length + ' ' + t(items.length === 1 ? 'qLine1' : 'qLines') + '</span><span>' + t('askPrice') + '</span></div>') +
     '<button class="btn btn--accent btn--block" style="margin-top:14px" data-qsend>' + t('qSend') + ic('arrow') + '</button>';
 
   const units = items.reduce(function (a, q) { return a + q.n; }, 0);
@@ -677,7 +677,7 @@ function sdsModal(p) {
       '<div><span>' + t('docLang') + '</span><b>NO / EN</b></div>' +
       '<div><span>' + t('docFormat') + '</span><b>' + t('docFmt') + '</b></div>' +
     '</div>' +
-    '<button class="btn btn--brand btn--block" data-modal-x2>' + t('close') + '</button>');
+    '<button class="btn btn--ink btn--block" data-modal-x2>' + t('close') + '</button>');
   el('[data-modal-x2]').addEventListener('click', function () { el('[data-modal]').removeAttribute('data-open'); });
 }
 window.sdsModal = sdsModal;
