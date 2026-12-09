@@ -42,6 +42,7 @@ const P = {
   star:     '<path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.5l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>',
   flask:    '<path d="M10 3v6.5L4.6 18A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M8.6 3h6.8M7.4 15h9.2"/>',
   burger:   '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  lock:     '<rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.4v2.3"/>',
   tag:      '<path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
   dish:     '<circle cx="10" cy="12" r="7.5"/><circle cx="10" cy="12" r="3.4"/><path d="M19.5 4.5v15M17.5 4.5v4a2 2 0 0 0 4 0v-4"/>',
   flame:    '<path d="M13.4 2.5c.9 3.4.6 6.3-.9 8.7 1-.1 1.9-.7 2.6-1.8 1.5 1.9 2.4 4 1.9 6.4a6 6 0 0 1-11.8-1.3c0-2.6 1.4-4.4 3.1-6 1.8-1.7 3.6-3 5.1-6Z"/><path d="M12 20.5a3 3 0 0 0 2.6-3.1c0-1.4-1-2.3-1.9-3.4-1.1 1.4-2.6 2-2.6 3.6a2.9 2.9 0 0 0 1.9 2.9Z"/>',
@@ -121,7 +122,7 @@ const STR = {
     searchPh:'Søk produkt, artikkelnummer eller bruksområde', noHits:'Ingen treff', seeAll:'Se alle produkter',
     login:'Logg inn', logout:'Logg ut', myAccount:'Min konto', quote:'Forespørsel',
     addQuote:'Legg i forespørsel', added:'Lagt i forespørsel', inQuote:'I forespørsel',
-    askPrice:'Be om pris', yourPrice:'Din pris', listPrice:'Veil. pris', from:'Fra', exVat:'eks. mva',
+    askPrice:'Be om pris', priceOnReq:'Pris på forespørsel', yourPrice:'Din pris', listPrice:'Veil. pris', from:'Fra', exVat:'eks. mva',
     inStock:'På lager', onOrder:'Skaffes', sds:'Sikkerhetsdatablad', tds:'Produktdatablad',
     qEmpty:'Forespørselen er tom', qEmptyP:'Legg til produktene du trenger, så sender vi pris og leveringstid samme dag.',
     qBrowse:'Se produkter', qSend:'Send forespørsel', qItems:'produkter', qLines:'varelinjer', qSub:'Sum',
@@ -162,6 +163,15 @@ const STR = {
     sdsCta:'Åpne databladarkivet',
     reorderT:'Bestill på nytt', reorderP:'Nordsjø Renhold AS · siste levering 14. november',
     reorderCta:'Legg hele listen i forespørsel',
+    acctEyebrow:'Kundekonto', acctTitle:'Fast leveranse, uten å ringe hver gang.',
+    acctLead:'Avtalekunder logger inn og ser sine egne priser, hele ordrehistorikken og en databladperm for alt de har på huset. Gjenbestilling tar én klikk.',
+    acctB1:'Dine avtalte priser i hele katalogen',
+    acctB2:'Ordrehistorikk og gjenbestilling på én klikk',
+    acctB3:'Databladperm for alle produktene dere har på huset',
+    acctB4:'Faste leveranser på avtalt intervall',
+    acctLeadIn:'Du ser dine avtalte priser i hele katalogen. Under ligger siste levering, klar til å bestilles på nytt.',
+    acctPrev:'Slik ser siste levering ut når du er logget inn',
+    acctDemo:'Demo: trykk for å se innlogget visning',
     ctaTitle:'Finner du ikke det du leter etter?',
     ctaLead:'Vi har et stort leverandørnettverk, og skaffer som regel det du trenger. Ring, så finner vi ut av det sammen.',
     ctaBtn:'Ring 51 61 93 60', ctaBtn2:'Send forespørsel',
@@ -176,7 +186,7 @@ const STR = {
     searchPh:'Search product, article number or application', noHits:'No results', seeAll:'See all products',
     login:'Log in', logout:'Log out', myAccount:'My account', quote:'Quote request',
     addQuote:'Add to quote', added:'Added to quote', inQuote:'In quote',
-    askPrice:'Request price', yourPrice:'Your price', listPrice:'List price', from:'From', exVat:'ex. VAT',
+    askPrice:'Request price', priceOnReq:'Price on request', yourPrice:'Your price', listPrice:'List price', from:'From', exVat:'ex. VAT',
     inStock:'In stock', onOrder:'On order', sds:'Safety data sheet', tds:'Technical data sheet',
     qEmpty:'Your quote request is empty', qEmptyP:'Add the products you need and we will send price and lead time the same day.',
     qBrowse:'Browse products', qSend:'Send request', qItems:'products', qLines:'line items', qSub:'Subtotal',
@@ -217,6 +227,15 @@ const STR = {
     sdsCta:'Open the data sheet library',
     reorderT:'Order again', reorderP:'Nordsjø Renhold AS · last delivery 14 November',
     reorderCta:'Add the whole list to a quote',
+    acctEyebrow:'Customer account', acctTitle:'Standing supply, without a phone call every time.',
+    acctLead:'Account customers sign in to their own prices, their full order history and a data sheet binder for everything on their site. Reordering takes one click.',
+    acctB1:'Your contract prices throughout the catalogue',
+    acctB2:'Order history and one-click reordering',
+    acctB3:'A data sheet binder for every product on your site',
+    acctB4:'Standing orders on a fixed interval',
+    acctLeadIn:'You are seeing your contract prices throughout the catalogue. Your last delivery is below, ready to order again.',
+    acctPrev:'What your last delivery looks like once you are signed in',
+    acctDemo:'Demo: open the signed-in view',
     ctaTitle:'Cannot find what you are looking for?',
     ctaLead:'We have a large supplier network and can usually source what you need. Give us a call and we will work it out together.',
     ctaBtn:'Call +47 51 61 93 60', ctaBtn2:'Send a request',
@@ -277,8 +296,10 @@ function card(p) {
   const inQ = S.quote.some(function (q) { return q.id === p.id; });
   const price = S.user
     ? '<b>' + kr(T.from(p)) + '</b><span>' + t('from') + ' · ' + t('exVat') + '</span>'
-    : '<span class="ask">' + t('askPrice') + '</span><span>' + p.packs.length + ' ' +
-      (LANG === 'en' ? 'pack sizes' : 'emballasjer') + '</span>';
+    : '<span class="pcard__packs">' + p.packs.length + ' ' +
+      (LANG === 'en' ? (p.packs.length === 1 ? 'pack size' : 'pack sizes')
+                     : (p.packs.length === 1 ? 'emballasje' : 'emballasjer')) +
+      '</span><span class="ask">' + ic('lock') + t('priceOnReq') + '</span>';
   return '' +
   '<article class="pcard">' +
     '<a class="pcard__media" href="produkt.html?id=' + p.id + '" aria-label="' + esc(p.name) + '">' +
@@ -289,7 +310,6 @@ function card(p) {
           : '<span class="chip chip--order">' + t('onOrder') + '</span>') +
       '</span>' +
       pimg(p) +
-      (p.hz.length ? '<span class="pcard__ghs">' + p.hz.map(function (h) { return ghs(h, L(T.hazards[h])); }).join('') + '</span>' : '') +
     '</a>' +
     '<div class="pcard__body">' +
       '<span class="pcard__grp">' + esc(L(g)) + '</span>' +
@@ -335,17 +355,6 @@ function header() {
     '<button class="demobar__x" data-demo-x aria-label="' + t('close') + '">' + ic('x') + '</button>' +
   '</div>' +
   '<header class="hdr">' +
-    '<div class="hdr__util"><div class="wrap">' +
-      '<a href="tel:' + T.company.phoneHref + '">' + ic('phone') + T.company.phone + '</a>' +
-      '<a href="mailto:' + T.company.email + '">' + ic('mail') + T.company.email + '</a>' +
-      '<span class="hdr__util-right">' +
-        '<span>' + ic('truck') + ' ' + t('utilShip') + '</span>' +
-        '<span class="lang" role="group" aria-label="Language">' +
-          '<button data-lang="no" aria-pressed="' + (LANG === 'no') + '">NO</button>' +
-          '<button data-lang="en" aria-pressed="' + (LANG === 'en') + '">EN</button>' +
-        '</span>' +
-      '</span>' +
-    '</div></div>' +
     '<div class="hdr__main"><div class="wrap">' +
       '<a class="logo" href="index.html" aria-label="Temana Industri AS">' +
         '<img class="logo__img" src="assets/img/brand/logo.png" alt="Temana Industri AS" width="640" height="254"></a>' +
@@ -367,6 +376,10 @@ function header() {
         '<div class="hsearch__res" data-hres></div>' +
       '</div>' +
       '<div class="hdr__acts">' +
+        '<span class="lang" role="group" aria-label="Language">' +
+          '<button data-lang="no" aria-pressed="' + (LANG === 'no') + '">NO</button>' +
+          '<button data-lang="en" aria-pressed="' + (LANG === 'en') + '">EN</button>' +
+        '</span>' +
         '<button class="iconbtn" data-login title="' + (S.user ? t('myAccount') : t('login')) + '">' + ic('user') + '</button>' +
         '<button class="iconbtn" data-open-quote title="' + t('quote') + '">' + ic('quote') +
           '<span class="iconbtn__n" data-qn hidden>0</span></button>' +

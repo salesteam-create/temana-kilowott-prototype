@@ -61,7 +61,7 @@
 
   /* ---------- main block ---------- */
   function priceBlock(pk) {
-    if (!S.user) return '<span class="ask">' + t('askPrice') + '</span>';
+    if (!S.user) return '';
     return '<b>' + kr(pk.net) + '</b><s>' + kr(pk.list) + '</s>';
   }
 
@@ -107,7 +107,7 @@
 
       '<div class="packs">' +
         '<div class="packs__h"><b>' + (lang === 'en' ? 'Choose pack size' : 'Velg emballasje') + '</b>' +
-          '<span class="muted" style="font-size:12.5px">' + (S.user ? t('exVat') : t('askPrice')) + '</span></div>' +
+          '<span class="packs__note">' + (S.user ? t('exVat') : ic('lock') + t('priceOnReq')) + '</span></div>' +
         p.packs.map(function (pk, i) {
           return '<label class="pack"' + (i === 0 ? ' data-sel' : '') + ' data-pack="' + pk.sku + '">' +
             '<input type="radio" name="pack" value="' + pk.sku + '"' + (i === 0 ? ' checked' : '') + '>' +

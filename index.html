@@ -210,35 +210,39 @@
   var rows = last.map(function (p) {
     var pk = p.packs[p.packs.length - 1], u = T.imgUrl(p);
     return '<div class="orow"><div class="orow__img">' + (u ? '<img src="' + u + '" alt="">' : '') + '</div>' +
-      '<div><b>' + esc(p.name) + '</b><span>' + esc(pk.size + ' · ' + pk.sku) + '</span></div>' +
-      '<span class="orow__p">' + (S.user ? kr(pk.net) : t('askPrice')) + '</span>' +
-      '<button class="btn btn--outline btn--xs" data-add="' + p.id + '">' + ic('plus') + '</button></div>';
+      '<div class="orow__t"><b>' + esc(p.name) + '</b><span>' + esc(pk.size + ' · ' + pk.sku) + '</span></div>' +
+      '<span class="orow__p">' + (S.user ? kr(pk.net) : '•••') + '</span>' +
+      (S.user ? '<button class="orow__add" data-add="' + p.id + '" aria-label="' + t('addQuote') + '">' + ic('plus') + '</button>' : '') +
+      '</div>';
   }).join('');
 
+  /* Signed out, the order list is a locked preview: it is nobody's real history,
+     and it says so. Signed in, it is the account's own last delivery. */
   el('[data-acct]').innerHTML =
-    '<div class="acard">' +
-      '<div class="acard__h"><span class="acard__ico">' + ic('refresh') + '</span>' +
-        '<div><h3>' + t('reorderT') + '</h3><span>' + t('reorderP') + '</span></div></div>' +
-      rows +
-      '<button class="btn btn--brand btn--block btn--sm" style="margin-top:18px" data-reorder>' +
-        t('reorderCta') + ic('arrow') + '</button>' +
-    '</div>' +
-    '<div class="acard">' +
-      '<div class="acard__h"><span class="acard__ico">' + ic('user') + '</span>' +
-        '<div><h3>' + (S.user ? 'Nordsjø Renhold AS' : t('login')) + '</h3>' +
-        '<span>' + (lang === 'en' ? 'Customer account' : 'Kundekonto') + ' · 14023</span></div></div>' +
+    '<div class="acct__copy">' +
+      '<p class="eyebrow">' + t('acctEyebrow') + '</p>' +
+      '<h2 class="h-xl">' + (S.user ? 'Nordsjø Renhold AS' : t('acctTitle')) + '</h2>' +
+      '<p class="lead">' + t(S.user ? 'acctLeadIn' : 'acctLead') + '</p>' +
+      '<ul class="acct__list">' +
+        [t('acctB1'), t('acctB2'), t('acctB3'), t('acctB4')].map(function (b) {
+          return '<li>' + ic('check') + '<span>' + b + '</span></li>';
+        }).join('') +
+      '</ul>' +
       (S.user
-        ? '<div class="pdp__trust" style="border:0;padding:0;margin:0">' +
-            '<div>' + ic('tag') + '<span>' + (lang === 'en' ? 'Your contract prices are shown throughout the catalogue.' : 'Dine avtalte priser vises i hele katalogen.') + '</span></div>' +
-            '<div>' + ic('refresh') + '<span>' + (lang === 'en' ? 'Order history and one-click reorder for every delivery.' : 'Ordrehistorikk og gjenbestilling på én klikk for hver levering.') + '</span></div>' +
-            '<div>' + ic('file') + '<span>' + (lang === 'en' ? 'A data sheet binder covering every product on your site.' : 'Databladperm med alle produktene dere har på huset.') + '</span></div>' +
-            '<div>' + ic('clock') + '<span>' + (lang === 'en' ? 'Standing orders on a fixed interval.' : 'Faste leveranser på avtalt intervall.') + '</span></div>' +
-          '</div>'
-        : '<p class="muted" style="font-size:14.5px;line-height:1.6;margin:0 0 18px">' +
-          (lang === 'en'
-            ? 'Account customers see their contract prices, order history, one-click reorder and a data sheet binder for every product on their site.'
-            : 'Avtalekunder ser sine priser, ordrehistorikk, gjenbestilling på én klikk og databladperm for alle produktene de har på huset.') +
-          '</p><button class="btn btn--outline btn--block btn--sm" data-login-2>' + t('login') + '</button>') +
+        ? '<button class="btn btn--brand" data-reorder>' + t('reorderCta') + ic('arrow') + '</button>'
+        : '<button class="btn btn--brand" data-login-2>' + t('login') + ic('arrow') + '</button>') +
+    '</div>' +
+    '<div class="acct__panel' + (S.user ? '' : ' is-locked') + '">' +
+      '<div class="acct__ph">' +
+        '<span class="acct__pt">' + ic('refresh') + t('reorderT') + '</span>' +
+        '<span class="acct__pd">' + (S.user ? t('reorderP') : t('acctPrev')) + '</span>' +
+      '</div>' +
+      '<div class="acct__rows">' + rows + '</div>' +
+      (S.user ? '' :
+        '<button class="acct__veil" data-login-2 aria-label="' + t('login') + '">' +
+          '<span class="acct__key">' + ic('lock') + '</span>' +
+          '<span>' + t('acctDemo') + '</span>' +
+        '</button>') +
     '</div>';
 
   var rb = el('[data-reorder]');
@@ -246,8 +250,9 @@
     last.forEach(function (p) { TApp.addToQuote(p.id, p.packs[p.packs.length - 1].sku, 1); });
     setTimeout(TApp.openQuote, 400);
   });
-  var l2 = el('[data-login-2]');
-  l2 && l2.addEventListener('click', function () { el('[data-login]').click(); });
+  els('[data-login-2]').forEach(function (b) {
+    b.addEventListener('click', function () { el('[data-login]').click(); });
+  });
 
   /* sds list */
   el('[data-sdslist]').innerHTML = T.products.filter(function (p) { return p.sds; }).slice(0, 5).map(function (p) {
