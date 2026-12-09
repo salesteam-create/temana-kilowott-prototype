@@ -285,13 +285,16 @@ h1, h2, h3, h4 { text-wrap: balance; }
    Type sits on paper. The photograph is a photograph, held in its own
    column and bled off the right edge, not a backdrop with text over it. */
 .hero { position: relative; background: #fff; color: var(--ink); border-bottom: 1px solid var(--ink); }
+/* The photo is half the hero, so it fills the band edge to edge: the wrap's
+   own vertical padding would otherwise leave a sliver of white above it. */
+.hero > .wrap { padding-top: 0; padding-bottom: 0; }
 .hero__grid {
   position: relative; z-index: 2;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
-  gap: clamp(32px, 4vw, 64px); align-items: stretch;
+  display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 3.2vw, 56px); align-items: stretch;
 }
-.hero__copy { padding: clamp(44px, 5.5vw, 92px) 0 clamp(36px, 4vw, 64px); min-width: 0; }
-.hero h1 { color: var(--ink); max-width: 15ch; }
+.hero__copy { padding: clamp(40px, 4.6vw, 80px) 0 clamp(34px, 3.6vw, 58px); min-width: 0; align-self: center; }
+.hero h1 { color: var(--ink); max-width: 13ch; }
 .hero__sub {
   font-size: clamp(16px, 1.25vw, 18.5px); color: var(--ink-2);
   margin: 22px 0 0; max-width: 46ch; line-height: 1.58;
@@ -312,8 +315,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .hero__proof div span { font-size: 11.5px; color: var(--muted); display: block; margin-top: 3px; max-width: 14ch; line-height: 1.35; }
 
 .hero__fig {
-  position: relative; overflow: hidden; min-height: 340px;
-  margin-right: calc(-1 * (var(--gutter) + max(0px, (100vw - var(--page)) / 2)));
+  position: relative; overflow: hidden; min-height: clamp(420px, 42vw, 660px);
+  margin: 0 calc(-1 * (var(--gutter) + max(0px, (100vw - var(--page)) / 2))) 0 0;
 }
 .hero__fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 
@@ -376,22 +379,22 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .pcard__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .pcard__flags { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; z-index: 2; }
-.pcard__body { padding: 15px 2px 2px; display: flex; flex-direction: column; flex: 1; }
+.pcard__body { padding: 14px 2px 2px; display: flex; flex-direction: column; flex: 1; }
 .pcard__grp { font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.pcard__name { font-size: 15.5px; font-weight: 600; letter-spacing: -.016em; margin: 7px 0 0; line-height: 1.32; }
+.pcard__name { font-size: 15.5px; font-weight: 600; letter-spacing: -.016em; margin: 6px 0 0; line-height: 1.32; }
 .pcard__name a { background-image: linear-gradient(currentColor, currentColor);
   background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat;
   transition: background-size .32s cubic-bezier(.2,.8,.3,1); }
 .pcard:hover .pcard__name a { background-size: 100% 1px; }
 .pcard__meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .pcard__meta .chip { height: 23px; font-size: 11px; padding: 0 9px; background: var(--sand); color: var(--ink-2); }
-.pcard__foot { margin-top: auto; padding-top: 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.pcard__foot { margin-top: auto; padding-top: 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
 .pcard__price b { font-size: 17px; font-weight: 700; letter-spacing: -.02em; font-family: var(--mono); display: block; }
 .pcard__price span { font-size: 11.5px; color: var(--muted); display: block; }
 .pcard__packs { font-size: 13.5px; font-weight: 600; color: var(--ink-2) !important; }
 .pcard__price .ask {
-  display: inline-flex; align-items: center; gap: 4px; margin-top: 2px;
-  font-size: 11.2px; font-weight: 500; color: var(--muted); letter-spacing: .005em;
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 5px;
+  font-size: 11.2px; line-height: 1.1; font-weight: 500; color: var(--muted); letter-spacing: .005em;
 }
 .pcard__price .ask .ic { width: 11px; height: 11px; opacity: .75; }
 .pcard__add {
@@ -531,7 +534,10 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .doc__ico .ic { width: 18px; height: 18px; }
 .doc b { display: block; font-size: 14px; font-weight: 600; }
 .doc span { display: block; font-size: 12.3px; color: var(--muted); margin-top: 1px; }
-.doc__go { margin-left: auto; color: var(--muted); }
+.doc > span:nth-child(2) { min-width: 0; }
+.doc b, .doc span { overflow-wrap: anywhere; }
+.doc__go { margin-left: auto; color: var(--faint); flex: none; }
+.doc__go .ic { width: 15px; height: 15px; }
 
 /* spec table + tabs */
 .ptabs { border-top: 1px solid var(--line); margin-top: clamp(40px, 5vw, 72px); padding-top: 34px; }
@@ -843,8 +849,12 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .idx__n { font-family: var(--mono); font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .idx__nm { font-size: 14.2px; font-weight: 500; letter-spacing: -.012em; min-width: 0; }
 .idx__c { font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.idx__go { width: 14px; height: 14px; color: var(--faint); transition: transform .2s, color .16s; }
-.idx__a:hover .idx__go { transform: translateX(3px); color: var(--brand); }
+.idx__go {
+  width: 14px; height: 14px; color: var(--brand); flex: none;
+  opacity: 0; transform: translateX(-4px);
+  transition: opacity .18s, transform .2s cubic-bezier(.2,.8,.3,1);
+}
+.idx__a:hover .idx__go, .idx__a:focus-visible .idx__go { opacity: 1; transform: translateX(0); }
 @media (max-width: 920px) { .idx__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .idx__grid { grid-template-columns: 1fr; } }
 
@@ -966,9 +976,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .hero__grid > *, .bhero__in > * { min-width: 0; }
 @media (max-width: 920px) {
   .hero__grid { grid-template-columns: 1fr; gap: 0; }
-  .hero__fig { min-height: 260px; aspect-ratio: 16 / 9;
-    margin-left: calc(-1 * (var(--gutter) + max(0px, (100vw - var(--page)) / 2)));
-    margin-right: calc(-1 * (var(--gutter) + max(0px, (100vw - var(--page)) / 2))); }
+  .hero__fig { min-height: 0; aspect-ratio: 5 / 4;
+    margin: 0 calc(-1 * var(--gutter)); }
   .hero__copy { padding-bottom: clamp(28px, 5vw, 44px); }
 }
 @media (max-width: 560px) {
